@@ -4,31 +4,40 @@ on:
   push:
     branches: [main, dev, "feature/**"]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
-    # .env는 저장소에 커밋되지 않으므로 CI에서 직접 지정한다.
-    # 개발 DB(dev.db)용 설정이며, 테스트는 test.db를 별도로 사용한다.
-    env:
-      DATABASE_URL: "file:./dev.db"
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - name: 코드 받아오기
+        uses: actions/checkout@v7
         with:
-          version: 11
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+
+      - name: pnpm 설치
+        uses: pnpm/action-setup@v6
+
+      - name: Node.js 설치 및 의존성 캐시
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-      - run: pnpm install
-      - name: Prisma 클라이언트 생성
-        run: pnpm exec prisma generate
-      - name: DB 스키마 적용 (migrate deploy)
-        run: pnpm exec prisma migrate deploy
-      - name: 상품 시드 데이터 주입
-        run: pnpm exec prisma db seed
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: 의존성 설치
+        run: pnpm install --frozen-lockfile
+
       - name: 린트 검사
         run: pnpm lint
+
       - name: 테스트 실행
-        run: pnpm exec vitest run
+        run: pnpm test

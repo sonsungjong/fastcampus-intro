@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Codex when working with code in this repository.
 
 ## 프로젝트 개요
 
@@ -25,7 +25,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 3. PR/병합으로 `dev`에 통합한다.
 4. `main`에는 어떤 구현도 직접 올리지 않는다.
 
-> CI는 `main`, `dev`, `feature/*` 브랜치에서 모두 실행된다 (`.github/workflows/ci.yml`).
+> CI는 `main`, `dev`, `feature/*` 브랜치 푸시와 PR에서 실행되며, Actions 화면에서 수동 실행도 가능하다 (`.github/workflows/ci.yml`). Node.js 24와 `package.json`의 `packageManager`에 고정한 pnpm 버전으로 의존성 설치 → 린트 → 테스트를 수행한다.
 
 ## 이슈 라벨 (신호등)
 
@@ -48,9 +48,14 @@ pnpm dev           # 개발 서버 (http://localhost:3000)
 pnpm build         # 프로덕션 빌드
 pnpm start         # 빌드 결과 실행
 pnpm lint          # ESLint 검사
+pnpm test          # 테스트 1회 실행 (CI용)
+pnpm test:watch    # 파일 변경 시 테스트 재실행
+pnpm test:ui       # 브라우저에서 테스트 결과 확인
 ```
 
-테스트 프레임워크는 설정되어 있지 않다.
+테스트는 **Vitest + React Testing Library + jsdom**을 사용한다. 설정은 `vitest.config.mts`, DOM 매처와 테스트 후 정리는 `src/test/setup.ts`에 있다. `@/*` 별칭은 `tsconfig.json`에서 읽는다.
+
+테스트 파일은 대상 코드 옆에 `*.test.ts` / `*.test.tsx`로 둔다. `docs/lecture-notes/02-testing.md`에 따라 Given–When–Then 주석, 테스트당 한 가지 단언, 역할·이름 기반 DOM 쿼리를 사용한다. Node.js는 CI와 같은 **24.15 이상인 24 버전**을 권장한다.
 
 ## 아키텍처
 
