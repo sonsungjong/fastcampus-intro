@@ -6,12 +6,13 @@ vi.mock("@/lib/prisma", () => ({
   prisma: {
     product: {
       findMany: vi.fn(),
+      findUnique: vi.fn(),
     },
   },
 }));
 
 import { prisma } from "@/lib/prisma";
-import { getProducts } from "@/lib/products";
+import { getProductById, getProducts } from "@/lib/products";
 
 const sampleProducts: Product[] = [
   {
@@ -66,5 +67,42 @@ describe("getProducts", () => {
 
     // Then: 빈 배열이 반환된다.
     expect(result).toEqual([]);
+  });
+});
+
+describe("getProductById", () => {
+  it("id에 해당하는 상품을 찾아 반환한다", async () => {
+    // Given: 데이터베이스에 id가 1인 상품이 저장되어 있다.
+    vi.mocked(prisma.product.findUnique).mockResolvedValue(sampleProducts[0]);
+
+    // When: id가 1인 상품을 조회한다.
+    const result = await getProductById("1");
+
+    // Then: 일치하는 상품이 반환된다.
+    expect(result).toEqual(sampleProducts[0]);
+  });
+
+  it("전달된 id로 findUnique를 호출한다", async () => {
+    // Given: 데이터베이스 조회가 null을 반환하도록 준비한다.
+    vi.mocked(prisma.product.findUnique).mockResolvedValue(null);
+
+    // When: 특정 id로 상품을 조회한다.
+    await getProductById("2");
+
+    // Then: 해당 id를 조건으로 findUnique가 호출된다.
+    expect(prisma.product.findUnique).toHaveBeenCalledWith({
+      where: { id: "2" },
+    });
+  });
+
+  it("존재하지 않는 상품이면 null을 반환한다", async () => {
+    // Given: 요청한 id의 상품이 데이터베이스에 없다.
+    vi.mocked(prisma.product.findUnique).mockResolvedValue(null);
+
+    // When: 존재하지 않는 id로 상품을 조회한다.
+    const result = await getProductById("999");
+
+    // Then: null이 반환된다.
+    expect(result).toBeNull();
   });
 });

@@ -1,26 +1,178 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/tokens.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background-white: var(--fcstore-color-background-white);
+  --color-background-canvas: var(--fcstore-color-background-gray-subtler);
+  --color-background-inverse: var(--fcstore-color-background-inverse);
+
+  --color-surface-white: var(--fcstore-color-surface-white);
+  --color-surface-subtle: var(--fcstore-color-surface-white-subtle);
+  --color-surface-gray: var(--fcstore-color-surface-gray-subtler);
+  --color-surface-primary-subtle: var(--fcstore-color-surface-primary-subtler);
+  --color-surface-danger-subtle: var(--fcstore-color-surface-danger-subtler);
+  --color-surface-success-subtle: var(--fcstore-color-surface-success-subtler);
+  --color-surface-warning-subtle: var(--fcstore-color-surface-warning-subtler);
+  --color-surface-information-subtle: var(--fcstore-color-surface-information-subtler);
+  --color-surface-promo: var(--fcstore-color-surface-promo-accent);
+
+  --color-text-basic: var(--fcstore-color-text-basic);
+  --color-text-subtle: var(--fcstore-color-text-subtle);
+  --color-text-bolder: var(--fcstore-color-text-bolder);
+  --color-text-primary: var(--fcstore-color-text-primary);
+  --color-text-price: var(--fcstore-color-text-price);
+  --color-text-point: var(--fcstore-color-text-point);
+  --color-text-on-point: var(--fcstore-color-text-on-point);
+  --color-text-disabled: var(--fcstore-color-text-disabled);
+  --color-text-inverse: var(--fcstore-color-text-inverse);
+  --color-text-danger: var(--fcstore-color-text-danger);
+  --color-text-success: var(--fcstore-color-text-success);
+  --color-text-warning: var(--fcstore-color-text-warning);
+  --color-text-information: var(--fcstore-color-text-information);
+
+  --color-border-subtle: var(--fcstore-color-border-gray-light);
+  --color-border-default: var(--fcstore-color-border-gray);
+  --color-border-strong: var(--fcstore-color-border-gray-dark);
+  --color-border-primary: var(--fcstore-color-border-primary);
+  --color-border-focus: var(--fcstore-color-border-focus);
+  --color-border-danger: var(--fcstore-color-border-danger);
+
+  --color-divider-subtle: var(--fcstore-color-divider-gray-light);
+  --color-divider-default: var(--fcstore-color-divider-gray);
+
+  --color-action-primary: var(--fcstore-color-action-primary);
+  --color-action-primary-brand: var(--fcstore-color-action-primary-brand);
+  --color-action-primary-hover: var(--fcstore-color-action-primary-hover);
+  --color-action-primary-pressed: var(--fcstore-color-action-primary-pressed);
+  --color-action-secondary: var(--fcstore-color-action-secondary);
+  --color-action-secondary-hover: var(--fcstore-color-action-secondary-hover);
+  --color-action-disabled: var(--fcstore-color-action-disabled);
+
+  --color-element-primary: var(--fcstore-color-element-primary);
+  --color-element-point: var(--fcstore-color-element-point);
+
+  --font-sans: var(--fcstore-typography-font-family-base);
+  --font-mono: var(--fcstore-typography-font-family-mono);
+
+  --radius-xsmall: var(--fcstore-radius-xsmall);
+  --radius-small: var(--fcstore-radius-small);
+  --radius-medium1: var(--fcstore-radius-medium1);
+  --radius-medium2: var(--fcstore-radius-medium2);
+  --radius-large: var(--fcstore-radius-large);
+  --radius-xlarge: var(--fcstore-radius-xlarge);
+  --radius-max: var(--fcstore-radius-max);
+
+  --shadow-card: var(--fcstore-shadow-card);
+  --shadow-card-hover: var(--fcstore-shadow-card-hover);
+  --shadow-floating: var(--fcstore-shadow-floating);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--fcstore-color-background-gray-subtler);
+    color: var(--fcstore-color-text-basic);
+    font-family: var(--fcstore-typography-font-family-base);
+    line-height: var(--fcstore-typography-line-height-base);
+  }
+
+  :focus-visible {
+    outline: var(--fcstore-border-width-focus) solid var(--fcstore-color-border-focus);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .fcstore-header {
+    background-color: var(--fcstore-color-surface-white);
+    border-bottom: var(--fcstore-border-width-static-regular) solid
+      var(--fcstore-color-border-gray-light);
+  }
+
+  .fcstore-header__inner {
+    display: flex;
+    align-items: center;
+    height: var(--fcstore-size-header-height);
+  }
+
+  .fcstore-header__brand {
+    color: var(--fcstore-color-text-bolder);
+    font-size: var(--fcstore-font-size-navigation-brand);
+    font-weight: var(--fcstore-typography-font-weight-bold);
+    line-height: var(--fcstore-typography-line-height-none);
+    letter-spacing: var(--fcstore-typography-letter-spacing-tight);
+    text-decoration: none;
+    transition-property: color;
+    transition-duration: var(--fcstore-motion-duration-fast);
+    transition-timing-function: var(--fcstore-motion-easing-standard);
+  }
+
+  .fcstore-header__brand:hover {
+    color: var(--fcstore-color-text-primary);
+  }
+
+  .fcstore-page-section {
+    padding-block: var(--fcstore-padding-section-y);
+  }
+
+  .fcstore-page-title {
+    color: var(--fcstore-color-text-bolder);
+    font-size: var(--fcstore-font-size-heading-medium);
+    font-weight: var(--fcstore-typography-font-weight-bold);
+    line-height: var(--fcstore-typography-line-height-tight);
+    letter-spacing: var(--fcstore-typography-letter-spacing-tight);
+    margin-bottom: var(--fcstore-gap-layout-title-grid);
+  }
+
+  .fcstore-product-grid {
+    column-gap: var(--fcstore-gap-layout-grid-column);
+    row-gap: var(--fcstore-gap-layout-grid-row);
+  }
+
+  .fcstore-empty-state {
+    background-color: var(--fcstore-color-surface-white);
+    border: var(--fcstore-border-width-static-regular) solid
+      var(--fcstore-color-border-gray-light);
+    border-radius: var(--fcstore-radius-medium2);
+    padding-inline: var(--fcstore-padding-card-large);
+    padding-block: var(--fcstore-padding-section-y);
+    color: var(--fcstore-color-text-subtle);
+    font-size: var(--fcstore-font-size-body-medium);
+    text-align: center;
+  }
+
+  .fcstore-not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--fcstore-gap-layout-title-body);
+    background-color: var(--fcstore-color-surface-white);
+    border: var(--fcstore-border-width-static-regular) solid
+      var(--fcstore-color-border-gray-light);
+    border-radius: var(--fcstore-radius-large);
+    padding-inline: var(--fcstore-padding-card-large);
+    padding-block: var(--fcstore-padding-section-y);
+    box-shadow: var(--fcstore-shadow-card);
+  }
+
+  .fcstore-not-found__code {
+    color: var(--fcstore-color-text-primary);
+    font-size: var(--fcstore-font-size-display-medium);
+    font-weight: var(--fcstore-typography-font-weight-bold);
+    line-height: var(--fcstore-typography-line-height-none);
+  }
+
+  .fcstore-not-found__title {
+    color: var(--fcstore-color-text-bolder);
+    font-size: var(--fcstore-font-size-heading-medium);
+    font-weight: var(--fcstore-typography-font-weight-bold);
+    line-height: var(--fcstore-typography-line-height-tight);
+  }
+
+  .fcstore-not-found__description {
+    color: var(--fcstore-color-text-subtle);
+    font-size: var(--fcstore-font-size-body-medium);
+    line-height: var(--fcstore-typography-line-height-base);
+    margin-bottom: var(--fcstore-gap-2);
+  }
 }

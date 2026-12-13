@@ -1,0 +1,261 @@
+{
+  "$description": "패캠 스토어(fcstore) Tier 2 시멘틱 토큰 — 다크·선명한 화면 모드 (KRDS 고대비 원칙 + 패스트캠퍼스 freepack 2612 다크 캔버스 기반). 라이트 모드와 키 구조 100% 대칭.",
+  "semantic": {
+    "color": {
+      "background": {
+        "white": {
+          "$value": "{primitive.color.gray.98}",
+          "$type": "color",
+          "$description": "다크 모드 기본 캔버스 배경 (#101010)"
+        },
+        "gray-subtler": {
+          "$value": "{primitive.color.gray.94}",
+          "$type": "color",
+          "$description": "다크 모드 보조 캔버스 배경 (#171717)"
+        },
+        "inverse": {
+          "$value": "{primitive.color.gray.0}",
+          "$type": "color"
+        },
+        "dim": {
+          "$value": "{primitive.color.alpha.black-50}",
+          "$type": "color"
+        }
+      },
+      "surface": {
+        "white": {
+          "$value": "{primitive.color.gray.94}",
+          "$type": "color",
+          "$description": "다크 모드 상품 카드·상세 패널 기본 서피스 (#171717)"
+        },
+        "white-subtle": {
+          "$value": "{primitive.color.gray.92}",
+          "$type": "color",
+          "$description": "다크 모드 상승 서피스·이미지 컨테이너 배경 (#1f1f1f)"
+        },
+        "gray-subtler": {
+          "$value": "{primitive.color.gray.85}",
+          "$type": "color"
+        },
+        "primary-subtler": {
+          "$value": "{primitive.color.primary.90}",
+          "$type": "color"
+        },
+        "danger-subtler": {
+          "$value": "{primitive.color.danger.90}",
+          "$type": "color"
+        },
+        "success-subtler": {
+          "$value": "{primitive.color.success.90}",
+          "$type": "color"
+        },
+        "warning-subtler": {
+          "$value": "{primitive.color.warning.90}",
+          "$type": "color"
+        },
+        "information-subtler": {
+          "$value": "{primitive.color.information.90}",
+          "$type": "color"
+        },
+        "promo-accent": {
+          "$value": "{primitive.color.gray.92}",
+          "$type": "color"
+        }
+      },
+      "text": {
+        "basic": {
+          "$value": "{primitive.color.gray.5}",
+          "$type": "color",
+          "$description": "다크 모드 기본 본문 텍스트 (#f5f5f6, #101010 대비 17.46:1)"
+        },
+        "subtle": {
+          "$value": "{primitive.color.gray.30}",
+          "$type": "color",
+          "$description": "다크 모드 보조 설명 텍스트 (#b7b9ba, #171717 대비 9.10:1)"
+        },
+        "bolder": {
+          "$value": "{primitive.color.gray.0}",
+          "$type": "color"
+        },
+        "primary": {
+          "$value": "{primitive.color.primary.40}",
+          "$type": "color",
+          "$description": "다크 모드 브랜드 강조 텍스트 (#ff616a, #171717 대비 6.12:1)"
+        },
+        "price": {
+          "$value": "{primitive.color.gray.0}",
+          "$type": "color"
+        },
+        "point": {
+          "$value": "{primitive.color.point.volt-50}",
+          "$type": "color",
+          "$description": "다크 캔버스 위 freepack 네온 볼트 포인트 텍스트 (#d1ff06, 대비 16.33:1)"
+        },
+        "on-point": {
+          "$value": "{primitive.color.gray.95}",
+          "$type": "color"
+        },
+        "disabled": {
+          "$value": "{primitive.color.gray.55}",
+          "$type": "color"
+        },
+        "inverse": {
+          "$value": "{primitive.color.gray.0}",
+          "$type": "color"
+        },
+        "danger": {
+          "$value": "{primitive.color.danger.30}",
+          "$type": "color"
+        },
+        "success": {
+          "$value": "{primitive.color.success.30}",
+          "$type": "color"
+        },
+        "warning": {
+          "$value": "{primitive.color.warning.30}",
+          "$type": "color"
+        },
+        "information": {
+          "$value": "{primitive.color.information.30}",
+          "$type": "color"
+        }
+      },
+      "border": {
+        "gray-light": {
+          "$value": "{primitive.color.gray.85}",
+          "$type": "color"
+        },
+        "gray": {
+          "$value": "{primitive.color.gray.50}",
+          "$type": "color",
+          "$description": "다크·고대비 모드에서 시인성 확보를 위한 보더 (#8a8c8d, #171717 대비 5.31:1)"
+        },
+        "gray-dark": {
+          "$value": "{primitive.color.gray.30}",
+          "$type": "color"
+        },
+        "primary": {
+          "$value": "{primitive.color.primary.40}",
+          "$type": "color"
+        },
+        "focus": {
+          "$value": "{primitive.color.point.volt-50}",
+          "$type": "color",
+          "$description": "다크 모드 고대비 네온 볼트 포커스 링"
+        },
+        "disabled": {
+          "$value": "{primitive.color.gray.80}",
+          "$type": "color"
+        },
+        "danger": {
+          "$value": "{primitive.color.danger.30}",
+          "$type": "color"
+        },
+        "transparency": {
+          "$value": "{primitive.color.alpha.black-0}",
+          "$type": "color"
+        }
+      },
+      "divider": {
+        "gray-light": {
+          "$value": "{primitive.color.gray.85}",
+          "$type": "color"
+        },
+        "gray": {
+          "$value": "{primitive.color.gray.80}",
+          "$type": "color"
+        }
+      },
+      "action": {
+        "primary": {
+          "$value": "{primitive.color.primary.55}",
+          "$type": "color"
+        },
+        "primary-brand": {
+          "$value": "{primitive.color.primary.50}",
+          "$type": "color"
+        },
+        "primary-hover": {
+          "$value": "{primitive.color.primary.60}",
+          "$type": "color"
+        },
+        "primary-pressed": {
+          "$value": "{primitive.color.primary.70}",
+          "$type": "color"
+        },
+        "secondary": {
+          "$value": "{primitive.color.gray.92}",
+          "$type": "color"
+        },
+        "secondary-hover": {
+          "$value": "{primitive.color.gray.85}",
+          "$type": "color"
+        },
+        "secondary-pressed": {
+          "$value": "{primitive.color.gray.80}",
+          "$type": "color"
+        },
+        "tertiary-hover": {
+          "$value": "{primitive.color.gray.85}",
+          "$type": "color"
+        },
+        "disabled": {
+          "$value": "{primitive.color.gray.85}",
+          "$type": "color"
+        }
+      },
+      "element": {
+        "primary": {
+          "$value": "{primitive.color.primary.50}",
+          "$type": "color"
+        },
+        "primary-lighter": {
+          "$value": "{primitive.color.primary.90}",
+          "$type": "color"
+        },
+        "point": {
+          "$value": "{primitive.color.point.volt-50}",
+          "$type": "color"
+        },
+        "point-lighter": {
+          "$value": "{primitive.color.gray.85}",
+          "$type": "color"
+        },
+        "gray": {
+          "$value": "{primitive.color.gray.50}",
+          "$type": "color"
+        },
+        "gray-lighter": {
+          "$value": "{primitive.color.gray.85}",
+          "$type": "color"
+        },
+        "disabled": {
+          "$value": "{primitive.color.gray.70}",
+          "$type": "color"
+        }
+      },
+      "icon": {
+        "basic": { "$value": "{primitive.color.gray.5}", "$type": "color" },
+        "subtle": { "$value": "{primitive.color.gray.30}", "$type": "color" },
+        "primary": { "$value": "{primitive.color.primary.40}", "$type": "color" },
+        "inverse": { "$value": "{primitive.color.gray.95}", "$type": "color" },
+        "disabled": { "$value": "{primitive.color.gray.55}", "$type": "color" }
+      }
+    },
+    "border-width": {
+      "static-regular": { "$value": "{primitive.border-width.regular}", "$type": "dimension" },
+      "variable-regular": {
+        "$value": "{primitive.border-width.medium}",
+        "$type": "dimension",
+        "$description": "KRDS 선명한 화면 모드 규칙: 가변 테두리 두께를 2px로 상향해 구분감 강화"
+      },
+      "variable-medium": { "$value": "{primitive.border-width.thick}", "$type": "dimension" },
+      "focus": { "$value": "{primitive.border-width.medium}", "$type": "dimension" }
+    },
+    "shadow": {
+      "card": { "$value": "{primitive.shadow.none}", "$type": "shadow" },
+      "card-hover": { "$value": "{primitive.shadow.dark-medium}", "$type": "shadow" },
+      "floating": { "$value": "{primitive.shadow.dark-medium}", "$type": "shadow" }
+    }
+  }
+}

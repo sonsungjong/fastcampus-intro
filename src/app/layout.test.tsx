@@ -38,4 +38,19 @@ describe("루트 레이아웃", () => {
     // Then: 사이트 이름과 일치한다.
     expect(title).toBe(siteName);
   });
+
+  it("상단 헤더에 패캠 스토어 링크를 렌더링한다", () => {
+    // Given: 페이지 콘텐츠를 준비한다.
+    const content = <p>본문</p>;
+
+    // When: 문서 전체를 렌더링하고 배너 영역의 링크를 조회한다.
+    render(<RootLayout>{content}</RootLayout>, { container: document });
+    const banner = screen.getByRole("banner");
+    const brandLink = within(banner).getByRole("link", {
+      name: "패캠 스토어",
+    });
+
+    // Then: 상품 목록 경로로 연결된 헤더 링크가 표시된다.
+    expect(brandLink).toHaveAttribute("href", "/products");
+  });
 });

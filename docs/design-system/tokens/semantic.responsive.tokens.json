@@ -1,0 +1,141 @@
+{
+  "$description": "패캠 스토어(fcstore) Tier 2 반응형·공통 시멘틱 토큰 — PC(1024px 이상)와 모바일(1024px 미만) 분기 및 공통 형태·모션 규격 정의. 모든 값은 Tier 1 primitive 토큰만 참조한다.",
+  "semantic": {
+    "typography": {
+      "font-family-base": {
+        "$value": "{primitive.typography.font-family.base}",
+        "$type": "fontFamily"
+      },
+      "font-family-mono": {
+        "$value": "{primitive.typography.font-family.mono}",
+        "$type": "fontFamily"
+      },
+      "font-weight": {
+        "regular": { "$value": "{primitive.typography.font-weight.regular}", "$type": "fontWeight" },
+        "medium": { "$value": "{primitive.typography.font-weight.medium}", "$type": "fontWeight" },
+        "semibold": { "$value": "{primitive.typography.font-weight.semibold}", "$type": "fontWeight" },
+        "bold": { "$value": "{primitive.typography.font-weight.bold}", "$type": "fontWeight" }
+      },
+      "line-height": {
+        "none": { "$value": "{primitive.typography.line-height.none}", "$type": "number" },
+        "tight": { "$value": "{primitive.typography.line-height.tight}", "$type": "number" },
+        "base": { "$value": "{primitive.typography.line-height.base}", "$type": "number" },
+        "relaxed": { "$value": "{primitive.typography.line-height.relaxed}", "$type": "number" }
+      },
+      "letter-spacing": {
+        "tight": { "$value": "{primitive.typography.letter-spacing.tight}", "$type": "dimension" },
+        "none": { "$value": "{primitive.typography.letter-spacing.none}", "$type": "dimension" },
+        "wide": { "$value": "{primitive.typography.letter-spacing.wide}", "$type": "dimension" }
+      }
+    },
+    "pc": {
+      "font-size": {
+        "display-medium": { "$value": "{primitive.typography.font-size.40}", "$type": "dimension" },
+        "heading-large": { "$value": "{primitive.typography.font-size.32}", "$type": "dimension" },
+        "heading-medium": { "$value": "{primitive.typography.font-size.24}", "$type": "dimension" },
+        "heading-small": { "$value": "{primitive.typography.font-size.20}", "$type": "dimension" },
+        "title-large": { "$value": "{primitive.typography.font-size.28}", "$type": "dimension" },
+        "title-medium": { "$value": "{primitive.typography.font-size.17}", "$type": "dimension" },
+        "price-large": { "$value": "{primitive.typography.font-size.28}", "$type": "dimension" },
+        "price-medium": { "$value": "{primitive.typography.font-size.18}", "$type": "dimension" },
+        "body-large": { "$value": "{primitive.typography.font-size.17}", "$type": "dimension" },
+        "body-medium": { "$value": "{primitive.typography.font-size.16}", "$type": "dimension" },
+        "body-small": { "$value": "{primitive.typography.font-size.14}", "$type": "dimension" },
+        "label-large": { "$value": "{primitive.typography.font-size.16}", "$type": "dimension" },
+        "label-medium": { "$value": "{primitive.typography.font-size.14}", "$type": "dimension" },
+        "label-small": { "$value": "{primitive.typography.font-size.12}", "$type": "dimension" },
+        "navigation-brand": { "$value": "{primitive.typography.font-size.20}", "$type": "dimension" }
+      },
+      "padding": {
+        "contents-x": { "$value": "{primitive.number.6}", "$type": "dimension" },
+        "section-y": { "$value": "{primitive.number.12}", "$type": "dimension" },
+        "card-large": { "$value": "{primitive.number.6}", "$type": "dimension" },
+        "card-medium": { "$value": "{primitive.number.5}", "$type": "dimension" },
+        "card-small": { "$value": "{primitive.number.4}", "$type": "dimension" }
+      },
+      "gap": {
+        "layout-header-contents": { "$value": "{primitive.number.8}", "$type": "dimension" },
+        "layout-title-grid": { "$value": "{primitive.number.6}", "$type": "dimension" },
+        "layout-grid-column": { "$value": "{primitive.number.6}", "$type": "dimension" },
+        "layout-grid-row": { "$value": "{primitive.number.6}", "$type": "dimension" },
+        "layout-detail-columns": { "$value": "{primitive.number.12}", "$type": "dimension" },
+        "layout-title-body": { "$value": "{primitive.number.4}", "$type": "dimension" },
+        "layout-title-price": { "$value": "{primitive.number.2}", "$type": "dimension" },
+        "layout-image-text": { "$value": "{primitive.number.4}", "$type": "dimension" }
+      }
+    },
+    "mobile": {
+      "font-size": {
+        "display-medium": { "$value": "{primitive.typography.font-size.28}", "$type": "dimension" },
+        "heading-large": { "$value": "{primitive.typography.font-size.24}", "$type": "dimension" },
+        "heading-medium": { "$value": "{primitive.typography.font-size.20}", "$type": "dimension" },
+        "heading-small": { "$value": "{primitive.typography.font-size.18}", "$type": "dimension" },
+        "title-large": { "$value": "{primitive.typography.font-size.24}", "$type": "dimension" },
+        "title-medium": { "$value": "{primitive.typography.font-size.16}", "$type": "dimension" },
+        "price-large": { "$value": "{primitive.typography.font-size.24}", "$type": "dimension" },
+        "price-medium": { "$value": "{primitive.typography.font-size.16}", "$type": "dimension" },
+        "body-large": { "$value": "{primitive.typography.font-size.16}", "$type": "dimension" },
+        "body-medium": { "$value": "{primitive.typography.font-size.15}", "$type": "dimension" },
+        "body-small": { "$value": "{primitive.typography.font-size.14}", "$type": "dimension" },
+        "label-large": { "$value": "{primitive.typography.font-size.15}", "$type": "dimension" },
+        "label-medium": { "$value": "{primitive.typography.font-size.14}", "$type": "dimension" },
+        "label-small": { "$value": "{primitive.typography.font-size.12}", "$type": "dimension" },
+        "navigation-brand": { "$value": "{primitive.typography.font-size.18}", "$type": "dimension" }
+      },
+      "padding": {
+        "contents-x": { "$value": "{primitive.number.4}", "$type": "dimension" },
+        "section-y": { "$value": "{primitive.number.8}", "$type": "dimension" },
+        "card-large": { "$value": "{primitive.number.5}", "$type": "dimension" },
+        "card-medium": { "$value": "{primitive.number.4}", "$type": "dimension" },
+        "card-small": { "$value": "{primitive.number.3}", "$type": "dimension" }
+      },
+      "gap": {
+        "layout-header-contents": { "$value": "{primitive.number.6}", "$type": "dimension" },
+        "layout-title-grid": { "$value": "{primitive.number.5}", "$type": "dimension" },
+        "layout-grid-column": { "$value": "{primitive.number.4}", "$type": "dimension" },
+        "layout-grid-row": { "$value": "{primitive.number.4}", "$type": "dimension" },
+        "layout-detail-columns": { "$value": "{primitive.number.6}", "$type": "dimension" },
+        "layout-title-body": { "$value": "{primitive.number.3}", "$type": "dimension" },
+        "layout-title-price": { "$value": "{primitive.number.1-5}", "$type": "dimension" },
+        "layout-image-text": { "$value": "{primitive.number.3}", "$type": "dimension" }
+      }
+    },
+    "radius": {
+      "xsmall": { "$value": "{primitive.number.0-5}", "$type": "dimension", "$description": "2px" },
+      "small": { "$value": "{primitive.number.1}", "$type": "dimension", "$description": "4px (패스트캠퍼스 기본 버튼/배지 반경)" },
+      "medium1": { "$value": "{primitive.number.1-5}", "$type": "dimension", "$description": "6px" },
+      "medium2": { "$value": "{primitive.number.2}", "$type": "dimension", "$description": "8px (카드·이미지 컨테이너 기본 반경)" },
+      "large": { "$value": "{primitive.number.3}", "$type": "dimension", "$description": "12px (상세 큰 이미지·프로모션 카드)" },
+      "xlarge": { "$value": "{primitive.number.4}", "$type": "dimension", "$description": "16px" },
+      "max": { "$value": "{primitive.number.max}", "$type": "dimension", "$description": "완전 원형 pill 배지" }
+    },
+    "size": {
+      "contents-max-width": { "$value": "{primitive.breakpoint.container-max}", "$type": "dimension" },
+      "header-height": { "$value": "{primitive.number.16}", "$type": "dimension" },
+      "button-height-small": { "$value": "{primitive.number.8}", "$type": "dimension" },
+      "button-height-medium": { "$value": "{primitive.number.11}", "$type": "dimension" },
+      "button-height-large": { "$value": "{primitive.number.13}", "$type": "dimension" },
+      "badge-height": { "$value": "{primitive.number.6}", "$type": "dimension" }
+    },
+    "padding": {
+      "1": { "$value": "{primitive.number.1}", "$type": "dimension" },
+      "2": { "$value": "{primitive.number.2}", "$type": "dimension" },
+      "3": { "$value": "{primitive.number.3}", "$type": "dimension" },
+      "4": { "$value": "{primitive.number.4}", "$type": "dimension" },
+      "5": { "$value": "{primitive.number.5}", "$type": "dimension" },
+      "6": { "$value": "{primitive.number.6}", "$type": "dimension" }
+    },
+    "gap": {
+      "1": { "$value": "{primitive.number.1}", "$type": "dimension" },
+      "2": { "$value": "{primitive.number.2}", "$type": "dimension" },
+      "3": { "$value": "{primitive.number.3}", "$type": "dimension" },
+      "4": { "$value": "{primitive.number.4}", "$type": "dimension" },
+      "6": { "$value": "{primitive.number.6}", "$type": "dimension" }
+    },
+    "motion": {
+      "duration-fast": { "$value": "{primitive.motion.duration.fast}", "$type": "duration" },
+      "duration-base": { "$value": "{primitive.motion.duration.base}", "$type": "duration" },
+      "easing-standard": { "$value": "{primitive.motion.easing.standard}", "$type": "cubicBezier" }
+    }
+  }
+}

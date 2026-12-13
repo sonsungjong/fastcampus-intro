@@ -1,0 +1,906 @@
+/* ==========================================================================
+ * 패캠 스토어(fcstore) 디자인 토큰 스타일시트
+ * 명세 SSOT: docs/design-system/design-tokens.md & tokens/*.tokens.json
+ * KRDS 3계층 구조(Primitive -> Semantic -> Component)를 CSS 변수로 구현한다.
+ * ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+   * Tier 1: Primitive Tokens (원자 값 정의 — UI에서 직접 참조 금지)
+   * ------------------------------------------------------------------------ */
+  --fcstore-primitive-color-primary-5: #ffeceb;
+  --fcstore-primitive-color-primary-10: #ffdad8;
+  --fcstore-primitive-color-primary-20: #ffb4b2;
+  --fcstore-primitive-color-primary-30: #ff8d8d;
+  --fcstore-primitive-color-primary-40: #ff616a;
+  --fcstore-primitive-color-primary-50: #fc1c49;
+  --fcstore-primitive-color-primary-55: #d60039;
+  --fcstore-primitive-color-primary-60: #c5213b;
+  --fcstore-primitive-color-primary-70: #91202d;
+  --fcstore-primitive-color-primary-80: #601c20;
+  --fcstore-primitive-color-primary-90: #331414;
+  --fcstore-primitive-color-secondary-10: #fff1ec;
+  --fcstore-primitive-color-secondary-30: #ffb19b;
+  --fcstore-primitive-color-secondary-50: #ff7450;
+  --fcstore-primitive-color-secondary-60: #ff6037;
+  --fcstore-primitive-color-secondary-70: #c43e1b;
+  --fcstore-primitive-color-point-volt-50: #d1ff06;
+  --fcstore-primitive-color-point-volt-60: #b8e300;
+  --fcstore-primitive-color-point-yellow-50: #f8f803;
+  --fcstore-primitive-color-point-violet-50: #a47aff;
+  --fcstore-primitive-color-point-cyan-50: #01c5ff;
+  --fcstore-primitive-color-gray-0: #ffffff;
+  --fcstore-primitive-color-gray-5: #f5f5f6;
+  --fcstore-primitive-color-gray-10: #e7e7e8;
+  --fcstore-primitive-color-gray-20: #cfd0d1;
+  --fcstore-primitive-color-gray-30: #b7b9ba;
+  --fcstore-primitive-color-gray-40: #a0a2a3;
+  --fcstore-primitive-color-gray-50: #8a8c8d;
+  --fcstore-primitive-color-gray-55: #747678;
+  --fcstore-primitive-color-gray-60: #5f6163;
+  --fcstore-primitive-color-gray-70: #4b4d4f;
+  --fcstore-primitive-color-gray-80: #37393b;
+  --fcstore-primitive-color-gray-85: #2e2e2e;
+  --fcstore-primitive-color-gray-90: #252729;
+  --fcstore-primitive-color-gray-92: #1f1f1f;
+  --fcstore-primitive-color-gray-94: #171717;
+  --fcstore-primitive-color-gray-95: #171b1f;
+  --fcstore-primitive-color-gray-98: #101010;
+  --fcstore-primitive-color-gray-100: #000000;
+  --fcstore-primitive-color-information-5: #ebf3ff;
+  --fcstore-primitive-color-information-10: #c2d9ff;
+  --fcstore-primitive-color-information-30: #7cacff;
+  --fcstore-primitive-color-information-50: #3b83ff;
+  --fcstore-primitive-color-information-60: #3677e8;
+  --fcstore-primitive-color-information-70: #2a5db5;
+  --fcstore-primitive-color-information-90: #19376b;
+  --fcstore-primitive-color-success-5: #e8f5e9;
+  --fcstore-primitive-color-success-10: #c8e6c9;
+  --fcstore-primitive-color-success-30: #81c784;
+  --fcstore-primitive-color-success-50: #4caf50;
+  --fcstore-primitive-color-success-60: #43a047;
+  --fcstore-primitive-color-success-80: #2e7d32;
+  --fcstore-primitive-color-success-90: #1b5e20;
+  --fcstore-primitive-color-warning-5: #fef4e7;
+  --fcstore-primitive-color-warning-10: #fddeb5;
+  --fcstore-primitive-color-warning-30: #fab75e;
+  --fcstore-primitive-color-warning-50: #f8930f;
+  --fcstore-primitive-color-warning-60: #e2860e;
+  --fcstore-primitive-color-warning-70: #b0680b;
+  --fcstore-primitive-color-warning-80: #885108;
+  --fcstore-primitive-color-warning-90: #683e06;
+  --fcstore-primitive-color-danger-5: #ffeceb;
+  --fcstore-primitive-color-danger-10: #ffdad8;
+  --fcstore-primitive-color-danger-30: #ff8d8d;
+  --fcstore-primitive-color-danger-50: #fc1c49;
+  --fcstore-primitive-color-danger-60: #c5213b;
+  --fcstore-primitive-color-danger-70: #91202d;
+  --fcstore-primitive-color-danger-90: #331414;
+  --fcstore-primitive-color-alpha-black-0: rgba(0, 0, 0, 0);
+  --fcstore-primitive-color-alpha-black-5: rgba(0, 0, 0, 0.05);
+  --fcstore-primitive-color-alpha-black-10: rgba(0, 0, 0, 0.10);
+  --fcstore-primitive-color-alpha-black-18: rgba(0, 0, 0, 0.18);
+  --fcstore-primitive-color-alpha-black-50: rgba(0, 0, 0, 0.50);
+  --fcstore-primitive-color-alpha-white-10: rgba(255, 255, 255, 0.10);
+  --fcstore-primitive-color-alpha-white-20: rgba(255, 255, 255, 0.20);
+  --fcstore-primitive-number-0: 0rem;
+  --fcstore-primitive-number-0-5: 0.125rem;
+  --fcstore-primitive-number-1: 0.25rem;
+  --fcstore-primitive-number-1-5: 0.375rem;
+  --fcstore-primitive-number-2: 0.5rem;
+  --fcstore-primitive-number-3: 0.75rem;
+  --fcstore-primitive-number-4: 1rem;
+  --fcstore-primitive-number-5: 1.25rem;
+  --fcstore-primitive-number-6: 1.5rem;
+  --fcstore-primitive-number-7: 1.75rem;
+  --fcstore-primitive-number-8: 2rem;
+  --fcstore-primitive-number-10: 2.5rem;
+  --fcstore-primitive-number-11: 2.75rem;
+  --fcstore-primitive-number-12: 3rem;
+  --fcstore-primitive-number-13: 3.25rem;
+  --fcstore-primitive-number-14: 3.5rem;
+  --fcstore-primitive-number-16: 4rem;
+  --fcstore-primitive-number-20: 5rem;
+  --fcstore-primitive-number-24: 6rem;
+  --fcstore-primitive-number-max: 9999px;
+  --fcstore-primitive-typography-font-family-base: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --fcstore-primitive-typography-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --fcstore-primitive-typography-font-weight-regular: 400;
+  --fcstore-primitive-typography-font-weight-medium: 500;
+  --fcstore-primitive-typography-font-weight-semibold: 600;
+  --fcstore-primitive-typography-font-weight-bold: 700;
+  --fcstore-primitive-typography-font-size-12: 0.75rem;
+  --fcstore-primitive-typography-font-size-14: 0.875rem;
+  --fcstore-primitive-typography-font-size-15: 0.9375rem;
+  --fcstore-primitive-typography-font-size-16: 1rem;
+  --fcstore-primitive-typography-font-size-17: 1.0625rem;
+  --fcstore-primitive-typography-font-size-18: 1.125rem;
+  --fcstore-primitive-typography-font-size-20: 1.25rem;
+  --fcstore-primitive-typography-font-size-24: 1.5rem;
+  --fcstore-primitive-typography-font-size-28: 1.75rem;
+  --fcstore-primitive-typography-font-size-32: 2rem;
+  --fcstore-primitive-typography-font-size-40: 2.5rem;
+  --fcstore-primitive-typography-line-height-none: 1;
+  --fcstore-primitive-typography-line-height-tight: 1.3;
+  --fcstore-primitive-typography-line-height-base: 1.5;
+  --fcstore-primitive-typography-line-height-relaxed: 1.65;
+  --fcstore-primitive-typography-letter-spacing-tight: -0.02em;
+  --fcstore-primitive-typography-letter-spacing-none: 0em;
+  --fcstore-primitive-typography-letter-spacing-wide: 0.02em;
+  --fcstore-primitive-border-width-none: 0px;
+  --fcstore-primitive-border-width-regular: 1px;
+  --fcstore-primitive-border-width-medium: 2px;
+  --fcstore-primitive-border-width-thick: 3px;
+  --fcstore-primitive-shadow-none: none;
+  --fcstore-primitive-shadow-small: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --fcstore-primitive-shadow-medium: 0 4px 12px 0 rgba(0, 0, 0, 0.10);
+  --fcstore-primitive-shadow-large: 0 8px 24px 0 rgba(0, 0, 0, 0.18);
+  --fcstore-primitive-shadow-dark-medium: 0 4px 16px 0 rgba(0, 0, 0, 0.50);
+  --fcstore-primitive-motion-duration-fast: 150ms;
+  --fcstore-primitive-motion-duration-base: 250ms;
+  --fcstore-primitive-motion-duration-slow: 400ms;
+  --fcstore-primitive-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --fcstore-primitive-breakpoint-mobile: 360px;
+  --fcstore-primitive-breakpoint-tablet: 640px;
+  --fcstore-primitive-breakpoint-desktop: 1024px;
+  --fcstore-primitive-breakpoint-container-max: 1152px;
+  --fcstore-primitive-breakpoint-wide: 1280px;
+
+  /* ------------------------------------------------------------------------
+   * Tier 2: Semantic Tokens — Light Mode (기본 모드)
+   * ------------------------------------------------------------------------ */
+  --fcstore-color-background-white: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-background-gray-subtler: var(--fcstore-primitive-color-gray-5);
+  --fcstore-color-background-inverse: var(--fcstore-primitive-color-gray-98);
+  --fcstore-color-background-dim: var(--fcstore-primitive-color-alpha-black-50);
+  --fcstore-color-surface-white: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-surface-white-subtle: var(--fcstore-primitive-color-gray-5);
+  --fcstore-color-surface-gray-subtler: var(--fcstore-primitive-color-gray-10);
+  --fcstore-color-surface-primary-subtler: var(--fcstore-primitive-color-primary-5);
+  --fcstore-color-surface-danger-subtler: var(--fcstore-primitive-color-danger-5);
+  --fcstore-color-surface-success-subtler: var(--fcstore-primitive-color-success-5);
+  --fcstore-color-surface-warning-subtler: var(--fcstore-primitive-color-warning-5);
+  --fcstore-color-surface-information-subtler: var(--fcstore-primitive-color-information-5);
+  --fcstore-color-surface-promo-accent: var(--fcstore-primitive-color-gray-98);
+  --fcstore-color-text-basic: var(--fcstore-primitive-color-gray-95);
+  --fcstore-color-text-subtle: var(--fcstore-primitive-color-gray-60);
+  --fcstore-color-text-bolder: var(--fcstore-primitive-color-gray-100);
+  --fcstore-color-text-primary: var(--fcstore-primitive-color-primary-60);
+  --fcstore-color-text-price: var(--fcstore-primitive-color-gray-95);
+  --fcstore-color-text-point: var(--fcstore-primitive-color-primary-60);
+  --fcstore-color-text-on-point: var(--fcstore-primitive-color-gray-95);
+  --fcstore-color-text-disabled: var(--fcstore-primitive-color-gray-40);
+  --fcstore-color-text-inverse: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-text-danger: var(--fcstore-primitive-color-danger-70);
+  --fcstore-color-text-success: var(--fcstore-primitive-color-success-80);
+  --fcstore-color-text-warning: var(--fcstore-primitive-color-warning-80);
+  --fcstore-color-text-information: var(--fcstore-primitive-color-information-70);
+  --fcstore-color-border-gray-light: var(--fcstore-primitive-color-gray-10);
+  --fcstore-color-border-gray: var(--fcstore-primitive-color-gray-20);
+  --fcstore-color-border-gray-dark: var(--fcstore-primitive-color-gray-55);
+  --fcstore-color-border-primary: var(--fcstore-primitive-color-primary-50);
+  --fcstore-color-border-focus: var(--fcstore-primitive-color-gray-80);
+  --fcstore-color-border-disabled: var(--fcstore-primitive-color-gray-20);
+  --fcstore-color-border-danger: var(--fcstore-primitive-color-danger-60);
+  --fcstore-color-border-transparency: var(--fcstore-primitive-color-alpha-black-0);
+  --fcstore-color-divider-gray-light: var(--fcstore-primitive-color-gray-10);
+  --fcstore-color-divider-gray: var(--fcstore-primitive-color-gray-20);
+  --fcstore-color-action-primary: var(--fcstore-primitive-color-primary-55);
+  --fcstore-color-action-primary-brand: var(--fcstore-primitive-color-primary-50);
+  --fcstore-color-action-primary-hover: var(--fcstore-primitive-color-primary-60);
+  --fcstore-color-action-primary-pressed: var(--fcstore-primitive-color-primary-70);
+  --fcstore-color-action-secondary: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-action-secondary-hover: var(--fcstore-primitive-color-gray-5);
+  --fcstore-color-action-secondary-pressed: var(--fcstore-primitive-color-gray-10);
+  --fcstore-color-action-tertiary-hover: var(--fcstore-primitive-color-gray-5);
+  --fcstore-color-action-disabled: var(--fcstore-primitive-color-gray-10);
+  --fcstore-color-element-primary: var(--fcstore-primitive-color-primary-50);
+  --fcstore-color-element-primary-lighter: var(--fcstore-primitive-color-primary-10);
+  --fcstore-color-element-point: var(--fcstore-primitive-color-point-volt-50);
+  --fcstore-color-element-point-lighter: var(--fcstore-primitive-color-primary-5);
+  --fcstore-color-element-gray: var(--fcstore-primitive-color-gray-55);
+  --fcstore-color-element-gray-lighter: var(--fcstore-primitive-color-gray-10);
+  --fcstore-color-element-disabled: var(--fcstore-primitive-color-gray-30);
+  --fcstore-color-icon-basic: var(--fcstore-primitive-color-gray-95);
+  --fcstore-color-icon-subtle: var(--fcstore-primitive-color-gray-60);
+  --fcstore-color-icon-primary: var(--fcstore-primitive-color-primary-60);
+  --fcstore-color-icon-inverse: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-icon-disabled: var(--fcstore-primitive-color-gray-40);
+  --fcstore-border-width-static-regular: var(--fcstore-primitive-border-width-regular);
+  --fcstore-border-width-variable-regular: var(--fcstore-primitive-border-width-regular);
+  --fcstore-border-width-variable-medium: var(--fcstore-primitive-border-width-medium);
+  --fcstore-border-width-focus: var(--fcstore-primitive-border-width-medium);
+  --fcstore-shadow-card: var(--fcstore-primitive-shadow-small);
+  --fcstore-shadow-card-hover: var(--fcstore-primitive-shadow-large);
+  --fcstore-shadow-floating: var(--fcstore-primitive-shadow-medium);
+
+  /* ------------------------------------------------------------------------
+   * Tier 2: Semantic Tokens — Shared & Responsive (모바일 기본값 + PC/Mobile 분기)
+   * ------------------------------------------------------------------------ */
+  --fcstore-typography-font-family-base: var(--fcstore-primitive-typography-font-family-base);
+  --fcstore-typography-font-family-mono: var(--fcstore-primitive-typography-font-family-mono);
+  --fcstore-typography-font-weight-regular: var(--fcstore-primitive-typography-font-weight-regular);
+  --fcstore-typography-font-weight-medium: var(--fcstore-primitive-typography-font-weight-medium);
+  --fcstore-typography-font-weight-semibold: var(--fcstore-primitive-typography-font-weight-semibold);
+  --fcstore-typography-font-weight-bold: var(--fcstore-primitive-typography-font-weight-bold);
+  --fcstore-typography-line-height-none: var(--fcstore-primitive-typography-line-height-none);
+  --fcstore-typography-line-height-tight: var(--fcstore-primitive-typography-line-height-tight);
+  --fcstore-typography-line-height-base: var(--fcstore-primitive-typography-line-height-base);
+  --fcstore-typography-line-height-relaxed: var(--fcstore-primitive-typography-line-height-relaxed);
+  --fcstore-typography-letter-spacing-tight: var(--fcstore-primitive-typography-letter-spacing-tight);
+  --fcstore-typography-letter-spacing-none: var(--fcstore-primitive-typography-letter-spacing-none);
+  --fcstore-typography-letter-spacing-wide: var(--fcstore-primitive-typography-letter-spacing-wide);
+  --fcstore-pc-font-size-display-medium: var(--fcstore-primitive-typography-font-size-40);
+  --fcstore-pc-font-size-heading-large: var(--fcstore-primitive-typography-font-size-32);
+  --fcstore-pc-font-size-heading-medium: var(--fcstore-primitive-typography-font-size-24);
+  --fcstore-pc-font-size-heading-small: var(--fcstore-primitive-typography-font-size-20);
+  --fcstore-pc-font-size-title-large: var(--fcstore-primitive-typography-font-size-28);
+  --fcstore-pc-font-size-title-medium: var(--fcstore-primitive-typography-font-size-17);
+  --fcstore-pc-font-size-price-large: var(--fcstore-primitive-typography-font-size-28);
+  --fcstore-pc-font-size-price-medium: var(--fcstore-primitive-typography-font-size-18);
+  --fcstore-pc-font-size-body-large: var(--fcstore-primitive-typography-font-size-17);
+  --fcstore-pc-font-size-body-medium: var(--fcstore-primitive-typography-font-size-16);
+  --fcstore-pc-font-size-body-small: var(--fcstore-primitive-typography-font-size-14);
+  --fcstore-pc-font-size-label-large: var(--fcstore-primitive-typography-font-size-16);
+  --fcstore-pc-font-size-label-medium: var(--fcstore-primitive-typography-font-size-14);
+  --fcstore-pc-font-size-label-small: var(--fcstore-primitive-typography-font-size-12);
+  --fcstore-pc-font-size-navigation-brand: var(--fcstore-primitive-typography-font-size-20);
+  --fcstore-pc-padding-contents-x: var(--fcstore-primitive-number-6);
+  --fcstore-pc-padding-section-y: var(--fcstore-primitive-number-12);
+  --fcstore-pc-padding-card-large: var(--fcstore-primitive-number-6);
+  --fcstore-pc-padding-card-medium: var(--fcstore-primitive-number-5);
+  --fcstore-pc-padding-card-small: var(--fcstore-primitive-number-4);
+  --fcstore-pc-gap-layout-header-contents: var(--fcstore-primitive-number-8);
+  --fcstore-pc-gap-layout-title-grid: var(--fcstore-primitive-number-6);
+  --fcstore-pc-gap-layout-grid-column: var(--fcstore-primitive-number-6);
+  --fcstore-pc-gap-layout-grid-row: var(--fcstore-primitive-number-6);
+  --fcstore-pc-gap-layout-detail-columns: var(--fcstore-primitive-number-12);
+  --fcstore-pc-gap-layout-title-body: var(--fcstore-primitive-number-4);
+  --fcstore-pc-gap-layout-title-price: var(--fcstore-primitive-number-2);
+  --fcstore-pc-gap-layout-image-text: var(--fcstore-primitive-number-4);
+  --fcstore-mobile-font-size-display-medium: var(--fcstore-primitive-typography-font-size-28);
+  --fcstore-mobile-font-size-heading-large: var(--fcstore-primitive-typography-font-size-24);
+  --fcstore-mobile-font-size-heading-medium: var(--fcstore-primitive-typography-font-size-20);
+  --fcstore-mobile-font-size-heading-small: var(--fcstore-primitive-typography-font-size-18);
+  --fcstore-mobile-font-size-title-large: var(--fcstore-primitive-typography-font-size-24);
+  --fcstore-mobile-font-size-title-medium: var(--fcstore-primitive-typography-font-size-16);
+  --fcstore-mobile-font-size-price-large: var(--fcstore-primitive-typography-font-size-24);
+  --fcstore-mobile-font-size-price-medium: var(--fcstore-primitive-typography-font-size-16);
+  --fcstore-mobile-font-size-body-large: var(--fcstore-primitive-typography-font-size-16);
+  --fcstore-mobile-font-size-body-medium: var(--fcstore-primitive-typography-font-size-15);
+  --fcstore-mobile-font-size-body-small: var(--fcstore-primitive-typography-font-size-14);
+  --fcstore-mobile-font-size-label-large: var(--fcstore-primitive-typography-font-size-15);
+  --fcstore-mobile-font-size-label-medium: var(--fcstore-primitive-typography-font-size-14);
+  --fcstore-mobile-font-size-label-small: var(--fcstore-primitive-typography-font-size-12);
+  --fcstore-mobile-font-size-navigation-brand: var(--fcstore-primitive-typography-font-size-18);
+  --fcstore-mobile-padding-contents-x: var(--fcstore-primitive-number-4);
+  --fcstore-mobile-padding-section-y: var(--fcstore-primitive-number-8);
+  --fcstore-mobile-padding-card-large: var(--fcstore-primitive-number-5);
+  --fcstore-mobile-padding-card-medium: var(--fcstore-primitive-number-4);
+  --fcstore-mobile-padding-card-small: var(--fcstore-primitive-number-3);
+  --fcstore-mobile-gap-layout-header-contents: var(--fcstore-primitive-number-6);
+  --fcstore-mobile-gap-layout-title-grid: var(--fcstore-primitive-number-5);
+  --fcstore-mobile-gap-layout-grid-column: var(--fcstore-primitive-number-4);
+  --fcstore-mobile-gap-layout-grid-row: var(--fcstore-primitive-number-4);
+  --fcstore-mobile-gap-layout-detail-columns: var(--fcstore-primitive-number-6);
+  --fcstore-mobile-gap-layout-title-body: var(--fcstore-primitive-number-3);
+  --fcstore-mobile-gap-layout-title-price: var(--fcstore-primitive-number-1-5);
+  --fcstore-mobile-gap-layout-image-text: var(--fcstore-primitive-number-3);
+  --fcstore-radius-xsmall: var(--fcstore-primitive-number-0-5);
+  --fcstore-radius-small: var(--fcstore-primitive-number-1);
+  --fcstore-radius-medium1: var(--fcstore-primitive-number-1-5);
+  --fcstore-radius-medium2: var(--fcstore-primitive-number-2);
+  --fcstore-radius-large: var(--fcstore-primitive-number-3);
+  --fcstore-radius-xlarge: var(--fcstore-primitive-number-4);
+  --fcstore-radius-max: var(--fcstore-primitive-number-max);
+  --fcstore-size-contents-max-width: var(--fcstore-primitive-breakpoint-container-max);
+  --fcstore-size-header-height: var(--fcstore-primitive-number-16);
+  --fcstore-size-button-height-small: var(--fcstore-primitive-number-8);
+  --fcstore-size-button-height-medium: var(--fcstore-primitive-number-11);
+  --fcstore-size-button-height-large: var(--fcstore-primitive-number-13);
+  --fcstore-size-badge-height: var(--fcstore-primitive-number-6);
+  --fcstore-padding-1: var(--fcstore-primitive-number-1);
+  --fcstore-padding-2: var(--fcstore-primitive-number-2);
+  --fcstore-padding-3: var(--fcstore-primitive-number-3);
+  --fcstore-padding-4: var(--fcstore-primitive-number-4);
+  --fcstore-padding-5: var(--fcstore-primitive-number-5);
+  --fcstore-padding-6: var(--fcstore-primitive-number-6);
+  --fcstore-gap-1: var(--fcstore-primitive-number-1);
+  --fcstore-gap-2: var(--fcstore-primitive-number-2);
+  --fcstore-gap-3: var(--fcstore-primitive-number-3);
+  --fcstore-gap-4: var(--fcstore-primitive-number-4);
+  --fcstore-gap-6: var(--fcstore-primitive-number-6);
+  --fcstore-motion-duration-fast: var(--fcstore-primitive-motion-duration-fast);
+  --fcstore-motion-duration-base: var(--fcstore-primitive-motion-duration-base);
+  --fcstore-motion-easing-standard: var(--fcstore-primitive-motion-easing-standard);
+
+  /* 활성 반응형 단축 시멘틱 토큰 (모바일 우선 기본값 -> 1024px 이상 PC 전환) */
+  --fcstore-font-size-display-medium: var(--fcstore-mobile-font-size-display-medium);
+  --fcstore-font-size-heading-large: var(--fcstore-mobile-font-size-heading-large);
+  --fcstore-font-size-heading-medium: var(--fcstore-mobile-font-size-heading-medium);
+  --fcstore-font-size-heading-small: var(--fcstore-mobile-font-size-heading-small);
+  --fcstore-font-size-title-large: var(--fcstore-mobile-font-size-title-large);
+  --fcstore-font-size-title-medium: var(--fcstore-mobile-font-size-title-medium);
+  --fcstore-font-size-price-large: var(--fcstore-mobile-font-size-price-large);
+  --fcstore-font-size-price-medium: var(--fcstore-mobile-font-size-price-medium);
+  --fcstore-font-size-body-large: var(--fcstore-mobile-font-size-body-large);
+  --fcstore-font-size-body-medium: var(--fcstore-mobile-font-size-body-medium);
+  --fcstore-font-size-body-small: var(--fcstore-mobile-font-size-body-small);
+  --fcstore-font-size-label-large: var(--fcstore-mobile-font-size-label-large);
+  --fcstore-font-size-label-medium: var(--fcstore-mobile-font-size-label-medium);
+  --fcstore-font-size-label-small: var(--fcstore-mobile-font-size-label-small);
+  --fcstore-font-size-navigation-brand: var(--fcstore-mobile-font-size-navigation-brand);
+  --fcstore-padding-contents-x: var(--fcstore-mobile-padding-contents-x);
+  --fcstore-padding-section-y: var(--fcstore-mobile-padding-section-y);
+  --fcstore-padding-card-large: var(--fcstore-mobile-padding-card-large);
+  --fcstore-padding-card-medium: var(--fcstore-mobile-padding-card-medium);
+  --fcstore-padding-card-small: var(--fcstore-mobile-padding-card-small);
+  --fcstore-gap-layout-header-contents: var(--fcstore-mobile-gap-layout-header-contents);
+  --fcstore-gap-layout-title-grid: var(--fcstore-mobile-gap-layout-title-grid);
+  --fcstore-gap-layout-grid-column: var(--fcstore-mobile-gap-layout-grid-column);
+  --fcstore-gap-layout-grid-row: var(--fcstore-mobile-gap-layout-grid-row);
+  --fcstore-gap-layout-detail-columns: var(--fcstore-mobile-gap-layout-detail-columns);
+  --fcstore-gap-layout-title-body: var(--fcstore-mobile-gap-layout-title-body);
+  --fcstore-gap-layout-title-price: var(--fcstore-mobile-gap-layout-title-price);
+  --fcstore-gap-layout-image-text: var(--fcstore-mobile-gap-layout-image-text);
+}
+
+/* --------------------------------------------------------------------------
+ * 반응형 전환: PC (>= 1024px)
+ * -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  :root {
+    --fcstore-font-size-display-medium: var(--fcstore-pc-font-size-display-medium);
+    --fcstore-font-size-heading-large: var(--fcstore-pc-font-size-heading-large);
+    --fcstore-font-size-heading-medium: var(--fcstore-pc-font-size-heading-medium);
+    --fcstore-font-size-heading-small: var(--fcstore-pc-font-size-heading-small);
+    --fcstore-font-size-title-large: var(--fcstore-pc-font-size-title-large);
+    --fcstore-font-size-title-medium: var(--fcstore-pc-font-size-title-medium);
+    --fcstore-font-size-price-large: var(--fcstore-pc-font-size-price-large);
+    --fcstore-font-size-price-medium: var(--fcstore-pc-font-size-price-medium);
+    --fcstore-font-size-body-large: var(--fcstore-pc-font-size-body-large);
+    --fcstore-font-size-body-medium: var(--fcstore-pc-font-size-body-medium);
+    --fcstore-font-size-body-small: var(--fcstore-pc-font-size-body-small);
+    --fcstore-font-size-label-large: var(--fcstore-pc-font-size-label-large);
+    --fcstore-font-size-label-medium: var(--fcstore-pc-font-size-label-medium);
+    --fcstore-font-size-label-small: var(--fcstore-pc-font-size-label-small);
+    --fcstore-font-size-navigation-brand: var(--fcstore-pc-font-size-navigation-brand);
+    --fcstore-padding-contents-x: var(--fcstore-pc-padding-contents-x);
+    --fcstore-padding-section-y: var(--fcstore-pc-padding-section-y);
+    --fcstore-padding-card-large: var(--fcstore-pc-padding-card-large);
+    --fcstore-padding-card-medium: var(--fcstore-pc-padding-card-medium);
+    --fcstore-padding-card-small: var(--fcstore-pc-padding-card-small);
+    --fcstore-gap-layout-header-contents: var(--fcstore-pc-gap-layout-header-contents);
+    --fcstore-gap-layout-title-grid: var(--fcstore-pc-gap-layout-title-grid);
+    --fcstore-gap-layout-grid-column: var(--fcstore-pc-gap-layout-grid-column);
+    --fcstore-gap-layout-grid-row: var(--fcstore-pc-gap-layout-grid-row);
+    --fcstore-gap-layout-detail-columns: var(--fcstore-pc-gap-layout-detail-columns);
+    --fcstore-gap-layout-title-body: var(--fcstore-pc-gap-layout-title-body);
+    --fcstore-gap-layout-title-price: var(--fcstore-pc-gap-layout-title-price);
+    --fcstore-gap-layout-image-text: var(--fcstore-pc-gap-layout-image-text);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Tier 2: Semantic Tokens — Dark / 선명한 화면 모드 (명시적 data-theme="dark")
+ * -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --fcstore-color-background-white: var(--fcstore-primitive-color-gray-98);
+  --fcstore-color-background-gray-subtler: var(--fcstore-primitive-color-gray-94);
+  --fcstore-color-background-inverse: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-background-dim: var(--fcstore-primitive-color-alpha-black-50);
+  --fcstore-color-surface-white: var(--fcstore-primitive-color-gray-94);
+  --fcstore-color-surface-white-subtle: var(--fcstore-primitive-color-gray-92);
+  --fcstore-color-surface-gray-subtler: var(--fcstore-primitive-color-gray-85);
+  --fcstore-color-surface-primary-subtler: var(--fcstore-primitive-color-primary-90);
+  --fcstore-color-surface-danger-subtler: var(--fcstore-primitive-color-danger-90);
+  --fcstore-color-surface-success-subtler: var(--fcstore-primitive-color-success-90);
+  --fcstore-color-surface-warning-subtler: var(--fcstore-primitive-color-warning-90);
+  --fcstore-color-surface-information-subtler: var(--fcstore-primitive-color-information-90);
+  --fcstore-color-surface-promo-accent: var(--fcstore-primitive-color-gray-92);
+  --fcstore-color-text-basic: var(--fcstore-primitive-color-gray-5);
+  --fcstore-color-text-subtle: var(--fcstore-primitive-color-gray-30);
+  --fcstore-color-text-bolder: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-text-primary: var(--fcstore-primitive-color-primary-40);
+  --fcstore-color-text-price: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-text-point: var(--fcstore-primitive-color-point-volt-50);
+  --fcstore-color-text-on-point: var(--fcstore-primitive-color-gray-95);
+  --fcstore-color-text-disabled: var(--fcstore-primitive-color-gray-55);
+  --fcstore-color-text-inverse: var(--fcstore-primitive-color-gray-0);
+  --fcstore-color-text-danger: var(--fcstore-primitive-color-danger-30);
+  --fcstore-color-text-success: var(--fcstore-primitive-color-success-30);
+  --fcstore-color-text-warning: var(--fcstore-primitive-color-warning-30);
+  --fcstore-color-text-information: var(--fcstore-primitive-color-information-30);
+  --fcstore-color-border-gray-light: var(--fcstore-primitive-color-gray-85);
+  --fcstore-color-border-gray: var(--fcstore-primitive-color-gray-50);
+  --fcstore-color-border-gray-dark: var(--fcstore-primitive-color-gray-30);
+  --fcstore-color-border-primary: var(--fcstore-primitive-color-primary-40);
+  --fcstore-color-border-focus: var(--fcstore-primitive-color-point-volt-50);
+  --fcstore-color-border-disabled: var(--fcstore-primitive-color-gray-80);
+  --fcstore-color-border-danger: var(--fcstore-primitive-color-danger-30);
+  --fcstore-color-border-transparency: var(--fcstore-primitive-color-alpha-black-0);
+  --fcstore-color-divider-gray-light: var(--fcstore-primitive-color-gray-85);
+  --fcstore-color-divider-gray: var(--fcstore-primitive-color-gray-80);
+  --fcstore-color-action-primary: var(--fcstore-primitive-color-primary-55);
+  --fcstore-color-action-primary-brand: var(--fcstore-primitive-color-primary-50);
+  --fcstore-color-action-primary-hover: var(--fcstore-primitive-color-primary-60);
+  --fcstore-color-action-primary-pressed: var(--fcstore-primitive-color-primary-70);
+  --fcstore-color-action-secondary: var(--fcstore-primitive-color-gray-92);
+  --fcstore-color-action-secondary-hover: var(--fcstore-primitive-color-gray-85);
+  --fcstore-color-action-secondary-pressed: var(--fcstore-primitive-color-gray-80);
+  --fcstore-color-action-tertiary-hover: var(--fcstore-primitive-color-gray-85);
+  --fcstore-color-action-disabled: var(--fcstore-primitive-color-gray-85);
+  --fcstore-color-element-primary: var(--fcstore-primitive-color-primary-50);
+  --fcstore-color-element-primary-lighter: var(--fcstore-primitive-color-primary-90);
+  --fcstore-color-element-point: var(--fcstore-primitive-color-point-volt-50);
+  --fcstore-color-element-point-lighter: var(--fcstore-primitive-color-gray-85);
+  --fcstore-color-element-gray: var(--fcstore-primitive-color-gray-50);
+  --fcstore-color-element-gray-lighter: var(--fcstore-primitive-color-gray-85);
+  --fcstore-color-element-disabled: var(--fcstore-primitive-color-gray-70);
+  --fcstore-color-icon-basic: var(--fcstore-primitive-color-gray-5);
+  --fcstore-color-icon-subtle: var(--fcstore-primitive-color-gray-30);
+  --fcstore-color-icon-primary: var(--fcstore-primitive-color-primary-40);
+  --fcstore-color-icon-inverse: var(--fcstore-primitive-color-gray-95);
+  --fcstore-color-icon-disabled: var(--fcstore-primitive-color-gray-55);
+  --fcstore-border-width-static-regular: var(--fcstore-primitive-border-width-regular);
+  --fcstore-border-width-variable-regular: var(--fcstore-primitive-border-width-medium);
+  --fcstore-border-width-variable-medium: var(--fcstore-primitive-border-width-thick);
+  --fcstore-border-width-focus: var(--fcstore-primitive-border-width-medium);
+  --fcstore-shadow-card: var(--fcstore-primitive-shadow-none);
+  --fcstore-shadow-card-hover: var(--fcstore-primitive-shadow-dark-medium);
+  --fcstore-shadow-floating: var(--fcstore-primitive-shadow-dark-medium);
+}
+
+/* 시스템 다크 모드 자동 대응 (명시적 data-theme="light"가 아닐 때) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fcstore-color-background-white: var(--fcstore-primitive-color-gray-98);
+    --fcstore-color-background-gray-subtler: var(--fcstore-primitive-color-gray-94);
+    --fcstore-color-background-inverse: var(--fcstore-primitive-color-gray-0);
+    --fcstore-color-background-dim: var(--fcstore-primitive-color-alpha-black-50);
+    --fcstore-color-surface-white: var(--fcstore-primitive-color-gray-94);
+    --fcstore-color-surface-white-subtle: var(--fcstore-primitive-color-gray-92);
+    --fcstore-color-surface-gray-subtler: var(--fcstore-primitive-color-gray-85);
+    --fcstore-color-surface-primary-subtler: var(--fcstore-primitive-color-primary-90);
+    --fcstore-color-surface-danger-subtler: var(--fcstore-primitive-color-danger-90);
+    --fcstore-color-surface-success-subtler: var(--fcstore-primitive-color-success-90);
+    --fcstore-color-surface-warning-subtler: var(--fcstore-primitive-color-warning-90);
+    --fcstore-color-surface-information-subtler: var(--fcstore-primitive-color-information-90);
+    --fcstore-color-surface-promo-accent: var(--fcstore-primitive-color-gray-92);
+    --fcstore-color-text-basic: var(--fcstore-primitive-color-gray-5);
+    --fcstore-color-text-subtle: var(--fcstore-primitive-color-gray-30);
+    --fcstore-color-text-bolder: var(--fcstore-primitive-color-gray-0);
+    --fcstore-color-text-primary: var(--fcstore-primitive-color-primary-40);
+    --fcstore-color-text-price: var(--fcstore-primitive-color-gray-0);
+    --fcstore-color-text-point: var(--fcstore-primitive-color-point-volt-50);
+    --fcstore-color-text-on-point: var(--fcstore-primitive-color-gray-95);
+    --fcstore-color-text-disabled: var(--fcstore-primitive-color-gray-55);
+    --fcstore-color-text-inverse: var(--fcstore-primitive-color-gray-0);
+    --fcstore-color-text-danger: var(--fcstore-primitive-color-danger-30);
+    --fcstore-color-text-success: var(--fcstore-primitive-color-success-30);
+    --fcstore-color-text-warning: var(--fcstore-primitive-color-warning-30);
+    --fcstore-color-text-information: var(--fcstore-primitive-color-information-30);
+    --fcstore-color-border-gray-light: var(--fcstore-primitive-color-gray-85);
+    --fcstore-color-border-gray: var(--fcstore-primitive-color-gray-50);
+    --fcstore-color-border-gray-dark: var(--fcstore-primitive-color-gray-30);
+    --fcstore-color-border-primary: var(--fcstore-primitive-color-primary-40);
+    --fcstore-color-border-focus: var(--fcstore-primitive-color-point-volt-50);
+    --fcstore-color-border-disabled: var(--fcstore-primitive-color-gray-80);
+    --fcstore-color-border-danger: var(--fcstore-primitive-color-danger-30);
+    --fcstore-color-border-transparency: var(--fcstore-primitive-color-alpha-black-0);
+    --fcstore-color-divider-gray-light: var(--fcstore-primitive-color-gray-85);
+    --fcstore-color-divider-gray: var(--fcstore-primitive-color-gray-80);
+    --fcstore-color-action-primary: var(--fcstore-primitive-color-primary-55);
+    --fcstore-color-action-primary-brand: var(--fcstore-primitive-color-primary-50);
+    --fcstore-color-action-primary-hover: var(--fcstore-primitive-color-primary-60);
+    --fcstore-color-action-primary-pressed: var(--fcstore-primitive-color-primary-70);
+    --fcstore-color-action-secondary: var(--fcstore-primitive-color-gray-92);
+    --fcstore-color-action-secondary-hover: var(--fcstore-primitive-color-gray-85);
+    --fcstore-color-action-secondary-pressed: var(--fcstore-primitive-color-gray-80);
+    --fcstore-color-action-tertiary-hover: var(--fcstore-primitive-color-gray-85);
+    --fcstore-color-action-disabled: var(--fcstore-primitive-color-gray-85);
+    --fcstore-color-element-primary: var(--fcstore-primitive-color-primary-50);
+    --fcstore-color-element-primary-lighter: var(--fcstore-primitive-color-primary-90);
+    --fcstore-color-element-point: var(--fcstore-primitive-color-point-volt-50);
+    --fcstore-color-element-point-lighter: var(--fcstore-primitive-color-gray-85);
+    --fcstore-color-element-gray: var(--fcstore-primitive-color-gray-50);
+    --fcstore-color-element-gray-lighter: var(--fcstore-primitive-color-gray-85);
+    --fcstore-color-element-disabled: var(--fcstore-primitive-color-gray-70);
+    --fcstore-color-icon-basic: var(--fcstore-primitive-color-gray-5);
+    --fcstore-color-icon-subtle: var(--fcstore-primitive-color-gray-30);
+    --fcstore-color-icon-primary: var(--fcstore-primitive-color-primary-40);
+    --fcstore-color-icon-inverse: var(--fcstore-primitive-color-gray-95);
+    --fcstore-color-icon-disabled: var(--fcstore-primitive-color-gray-55);
+    --fcstore-border-width-static-regular: var(--fcstore-primitive-border-width-regular);
+    --fcstore-border-width-variable-regular: var(--fcstore-primitive-border-width-medium);
+    --fcstore-border-width-variable-medium: var(--fcstore-primitive-border-width-thick);
+    --fcstore-border-width-focus: var(--fcstore-primitive-border-width-medium);
+    --fcstore-shadow-card: var(--fcstore-primitive-shadow-none);
+    --fcstore-shadow-card-hover: var(--fcstore-primitive-shadow-dark-medium);
+    --fcstore-shadow-floating: var(--fcstore-primitive-shadow-dark-medium);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Tier 3: Component Tokens — Semantic 토큰만 참조 (Primitive 직접 참조 금지)
+ * -------------------------------------------------------------------------- */
+
+.fcstore-product-card {
+  --fcstore-product-card--color-surface: var(--fcstore-color-surface-white);
+  --fcstore-product-card--color-image-background: var(--fcstore-color-surface-white-subtle);
+  --fcstore-product-card--color-border: var(--fcstore-color-border-gray-light);
+  --fcstore-product-card--color-border-hover: var(--fcstore-color-border-gray);
+  --fcstore-product-card--color-title: var(--fcstore-color-text-basic);
+  --fcstore-product-card--color-price: var(--fcstore-color-text-price);
+  --fcstore-product-card--color-focus: var(--fcstore-color-border-focus);
+  --fcstore-product-card--border-width: var(--fcstore-border-width-variable-regular);
+  --fcstore-product-card--radius: var(--fcstore-radius-medium2);
+  --fcstore-product-card--shadow: var(--fcstore-shadow-card);
+  --fcstore-product-card--shadow-hover: var(--fcstore-shadow-card-hover);
+  --fcstore-product-card--padding-x-pc: var(--fcstore-pc-padding-card-small);
+  --fcstore-product-card--padding-y-pc: var(--fcstore-pc-padding-card-small);
+  --fcstore-product-card--padding-x-mobile: var(--fcstore-mobile-padding-card-small);
+  --fcstore-product-card--padding-y-mobile: var(--fcstore-mobile-padding-card-small);
+  --fcstore-product-card--gap-title-price-pc: var(--fcstore-pc-gap-layout-title-price);
+  --fcstore-product-card--gap-title-price-mobile: var(--fcstore-mobile-gap-layout-title-price);
+  --fcstore-product-card--title-font-size-pc: var(--fcstore-pc-font-size-title-medium);
+  --fcstore-product-card--title-font-size-mobile: var(--fcstore-mobile-font-size-title-medium);
+  --fcstore-product-card--title-font-weight: var(--fcstore-typography-font-weight-semibold);
+  --fcstore-product-card--price-font-size-pc: var(--fcstore-pc-font-size-price-medium);
+  --fcstore-product-card--price-font-size-mobile: var(--fcstore-mobile-font-size-price-medium);
+  --fcstore-product-card--price-font-weight: var(--fcstore-typography-font-weight-bold);
+  --fcstore-product-card--transition-duration: var(--fcstore-motion-duration-fast);
+
+  --fcstore-product-card--padding-x: var(--fcstore-product-card--padding-x-mobile);
+  --fcstore-product-card--padding-y: var(--fcstore-product-card--padding-y-mobile);
+  --fcstore-product-card--gap-title-price: var(--fcstore-product-card--gap-title-price-mobile);
+  --fcstore-product-card--title-font-size: var(--fcstore-product-card--title-font-size-mobile);
+  --fcstore-product-card--price-font-size: var(--fcstore-product-card--price-font-size-mobile);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--fcstore-product-card--color-surface);
+  border: var(--fcstore-product-card--border-width) solid var(--fcstore-product-card--color-border);
+  border-radius: var(--fcstore-product-card--radius);
+  box-shadow: var(--fcstore-product-card--shadow);
+  transition-property: border-color, box-shadow, transform;
+  transition-duration: var(--fcstore-product-card--transition-duration);
+  transition-timing-function: var(--fcstore-motion-easing-standard);
+}
+
+.fcstore-product-card:hover {
+  border-color: var(--fcstore-product-card--color-border-hover);
+  box-shadow: var(--fcstore-product-card--shadow-hover);
+}
+
+.fcstore-product-card:focus-visible {
+  outline: var(--fcstore-border-width-focus) solid var(--fcstore-product-card--color-focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .fcstore-product-card {
+    --fcstore-product-card--padding-x: var(--fcstore-product-card--padding-x-pc);
+    --fcstore-product-card--padding-y: var(--fcstore-product-card--padding-y-pc);
+    --fcstore-product-card--gap-title-price: var(--fcstore-product-card--gap-title-price-pc);
+    --fcstore-product-card--title-font-size: var(--fcstore-product-card--title-font-size-pc);
+    --fcstore-product-card--price-font-size: var(--fcstore-product-card--price-font-size-pc);
+  }
+}
+
+.fcstore-product-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--fcstore-product-card--color-image-background);
+}
+
+.fcstore-product-card__image {
+  object-fit: cover;
+  transition-property: transform;
+  transition-duration: var(--fcstore-product-card--transition-duration);
+  transition-timing-function: var(--fcstore-motion-easing-standard);
+}
+
+.fcstore-product-card:hover .fcstore-product-card__image {
+  transform: scale(1.03);
+}
+
+.fcstore-product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fcstore-product-card--gap-title-price);
+  padding-inline: var(--fcstore-product-card--padding-x);
+  padding-block: var(--fcstore-product-card--padding-y);
+}
+
+.fcstore-product-card__title {
+  color: var(--fcstore-product-card--color-title);
+  font-size: var(--fcstore-product-card--title-font-size);
+  font-weight: var(--fcstore-product-card--title-font-weight);
+  line-height: var(--fcstore-typography-line-height-tight);
+  letter-spacing: var(--fcstore-typography-letter-spacing-tight);
+}
+
+.fcstore-product-card__price {
+  color: var(--fcstore-product-card--color-price);
+  font-size: var(--fcstore-product-card--price-font-size);
+  font-weight: var(--fcstore-product-card--price-font-weight);
+  line-height: var(--fcstore-typography-line-height-tight);
+}
+
+.fcstore-product-detail {
+  --fcstore-product-detail--color-surface: var(--fcstore-color-surface-white);
+  --fcstore-product-detail--color-image-background: var(--fcstore-color-surface-white-subtle);
+  --fcstore-product-detail--color-image-border: var(--fcstore-color-border-gray-light);
+  --fcstore-product-detail--color-title: var(--fcstore-color-text-bolder);
+  --fcstore-product-detail--color-price: var(--fcstore-color-text-price);
+  --fcstore-product-detail--color-description: var(--fcstore-color-text-subtle);
+  --fcstore-product-detail--image-radius: var(--fcstore-radius-large);
+  --fcstore-product-detail--image-border-width: var(--fcstore-border-width-static-regular);
+  --fcstore-product-detail--column-gap-pc: var(--fcstore-pc-gap-layout-detail-columns);
+  --fcstore-product-detail--column-gap-mobile: var(--fcstore-mobile-gap-layout-detail-columns);
+  --fcstore-product-detail--title-font-size-pc: var(--fcstore-pc-font-size-title-large);
+  --fcstore-product-detail--title-font-size-mobile: var(--fcstore-mobile-font-size-title-large);
+  --fcstore-product-detail--title-font-weight: var(--fcstore-typography-font-weight-bold);
+  --fcstore-product-detail--price-font-size-pc: var(--fcstore-pc-font-size-price-large);
+  --fcstore-product-detail--price-font-size-mobile: var(--fcstore-mobile-font-size-price-large);
+  --fcstore-product-detail--price-font-weight: var(--fcstore-typography-font-weight-bold);
+  --fcstore-product-detail--description-font-size-pc: var(--fcstore-pc-font-size-body-medium);
+  --fcstore-product-detail--description-font-size-mobile: var(--fcstore-mobile-font-size-body-medium);
+  --fcstore-product-detail--description-line-height: var(--fcstore-typography-line-height-relaxed);
+
+  --fcstore-product-detail--column-gap: var(--fcstore-product-detail--column-gap-mobile);
+  --fcstore-product-detail--title-font-size: var(--fcstore-product-detail--title-font-size-mobile);
+  --fcstore-product-detail--price-font-size: var(--fcstore-product-detail--price-font-size-mobile);
+  --fcstore-product-detail--description-font-size: var(--fcstore-product-detail--description-font-size-mobile);
+
+  background-color: var(--fcstore-product-detail--color-surface);
+  border: var(--fcstore-border-width-static-regular) solid var(--fcstore-color-border-gray-light);
+  border-radius: var(--fcstore-radius-large);
+  padding: var(--fcstore-padding-card-large);
+  box-shadow: var(--fcstore-shadow-card);
+  gap: var(--fcstore-product-detail--column-gap);
+}
+
+@media (min-width: 1024px) {
+  .fcstore-product-detail {
+    --fcstore-product-detail--column-gap: var(--fcstore-product-detail--column-gap-pc);
+    --fcstore-product-detail--title-font-size: var(--fcstore-product-detail--title-font-size-pc);
+    --fcstore-product-detail--price-font-size: var(--fcstore-product-detail--price-font-size-pc);
+    --fcstore-product-detail--description-font-size: var(--fcstore-product-detail--description-font-size-pc);
+  }
+}
+
+.fcstore-product-detail__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--fcstore-product-detail--color-image-background);
+  border: var(--fcstore-product-detail--image-border-width) solid var(--fcstore-product-detail--color-image-border);
+  border-radius: var(--fcstore-product-detail--image-radius);
+}
+
+.fcstore-product-detail__image {
+  object-fit: cover;
+}
+
+.fcstore-product-detail__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--fcstore-gap-layout-title-body);
+}
+
+.fcstore-product-detail__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fcstore-gap-layout-title-price);
+}
+
+.fcstore-product-detail__title {
+  color: var(--fcstore-product-detail--color-title);
+  font-size: var(--fcstore-product-detail--title-font-size);
+  font-weight: var(--fcstore-product-detail--title-font-weight);
+  line-height: var(--fcstore-typography-line-height-tight);
+  letter-spacing: var(--fcstore-typography-letter-spacing-tight);
+}
+
+.fcstore-product-detail__price {
+  color: var(--fcstore-product-detail--color-price);
+  font-size: var(--fcstore-product-detail--price-font-size);
+  font-weight: var(--fcstore-product-detail--price-font-weight);
+  line-height: var(--fcstore-typography-line-height-tight);
+}
+
+.fcstore-product-detail__divider {
+  border: 0;
+  border-top: var(--fcstore-border-width-static-regular) solid var(--fcstore-color-divider-gray-light);
+  margin-block: var(--fcstore-gap-2);
+}
+
+.fcstore-product-detail__description {
+  color: var(--fcstore-product-detail--color-description);
+  font-size: var(--fcstore-product-detail--description-font-size);
+  line-height: var(--fcstore-product-detail--description-line-height);
+}
+
+.fcstore-product-detail__actions {
+  display: flex;
+  align-items: center;
+  margin-top: var(--fcstore-gap-4);
+}
+
+.fcstore-button {
+  --fcstore-button--height-medium: var(--fcstore-size-button-height-medium);
+  --fcstore-button--height-large: var(--fcstore-size-button-height-large);
+  --fcstore-button--padding-x-medium: var(--fcstore-padding-4);
+  --fcstore-button--padding-x-large: var(--fcstore-padding-6);
+  --fcstore-button--radius: var(--fcstore-radius-small);
+  --fcstore-button--gap: var(--fcstore-gap-2);
+  --fcstore-button--font-size-pc: var(--fcstore-pc-font-size-label-medium);
+  --fcstore-button--font-size-mobile: var(--fcstore-mobile-font-size-label-medium);
+  --fcstore-button--font-weight: var(--fcstore-typography-font-weight-semibold);
+  --fcstore-button--primary-color-fill: var(--fcstore-color-action-primary);
+  --fcstore-button--primary-color-fill-hover: var(--fcstore-color-action-primary-hover);
+  --fcstore-button--primary-color-fill-pressed: var(--fcstore-color-action-primary-pressed);
+  --fcstore-button--primary-color-text: var(--fcstore-color-text-inverse);
+  --fcstore-button--secondary-color-fill: var(--fcstore-color-action-secondary);
+  --fcstore-button--secondary-color-fill-hover: var(--fcstore-color-action-secondary-hover);
+  --fcstore-button--secondary-color-border: var(--fcstore-color-border-gray);
+  --fcstore-button--secondary-color-text: var(--fcstore-color-text-basic);
+  --fcstore-button--text-color-text: var(--fcstore-color-text-subtle);
+  --fcstore-button--text-color-fill-hover: var(--fcstore-color-action-tertiary-hover);
+  --fcstore-button--disabled-color-fill: var(--fcstore-color-action-disabled);
+  --fcstore-button--disabled-color-text: var(--fcstore-color-text-disabled);
+  --fcstore-button--focus-color-border: var(--fcstore-color-border-focus);
+  --fcstore-button--focus-border-width: var(--fcstore-border-width-focus);
+
+  --fcstore-button--font-size: var(--fcstore-button--font-size-mobile);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fcstore-button--gap);
+  height: var(--fcstore-button--height-medium);
+  padding-inline: var(--fcstore-button--padding-x-medium);
+  border: var(--fcstore-border-width-static-regular) solid transparent;
+  border-radius: var(--fcstore-button--radius);
+  font-size: var(--fcstore-button--font-size);
+  font-weight: var(--fcstore-button--font-weight);
+  line-height: var(--fcstore-typography-line-height-none);
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--fcstore-motion-duration-fast);
+  transition-timing-function: var(--fcstore-motion-easing-standard);
+}
+
+@media (min-width: 1024px) {
+  .fcstore-button {
+    --fcstore-button--font-size: var(--fcstore-button--font-size-pc);
+  }
+}
+
+.fcstore-button[data-size="large"] {
+  height: var(--fcstore-button--height-large);
+  padding-inline: var(--fcstore-button--padding-x-large);
+}
+
+.fcstore-button[data-variant="primary"] {
+  background-color: var(--fcstore-button--primary-color-fill);
+  color: var(--fcstore-button--primary-color-text);
+}
+
+.fcstore-button[data-variant="primary"]:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--fcstore-button--primary-color-fill-hover);
+}
+
+.fcstore-button[data-variant="primary"]:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--fcstore-button--primary-color-fill-pressed);
+}
+
+.fcstore-button[data-variant="secondary"] {
+  background-color: var(--fcstore-button--secondary-color-fill);
+  border-color: var(--fcstore-button--secondary-color-border);
+  color: var(--fcstore-button--secondary-color-text);
+}
+
+.fcstore-button[data-variant="secondary"]:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--fcstore-button--secondary-color-fill-hover);
+}
+
+.fcstore-button[data-variant="text"] {
+  background-color: transparent;
+  color: var(--fcstore-button--text-color-text);
+}
+
+.fcstore-button[data-variant="text"]:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--fcstore-button--text-color-fill-hover);
+}
+
+.fcstore-button:focus-visible {
+  outline: var(--fcstore-button--focus-border-width) solid var(--fcstore-button--focus-color-border);
+  outline-offset: 2px;
+}
+
+.fcstore-button:disabled,
+.fcstore-button[aria-disabled="true"] {
+  background-color: var(--fcstore-button--disabled-color-fill);
+  border-color: transparent;
+  color: var(--fcstore-button--disabled-color-text);
+  cursor: not-allowed;
+}
+
+.fcstore-badge {
+  --fcstore-badge--height: var(--fcstore-size-badge-height);
+  --fcstore-badge--padding-x: var(--fcstore-padding-2);
+  --fcstore-badge--radius: var(--fcstore-radius-small);
+  --fcstore-badge--font-size-pc: var(--fcstore-pc-font-size-label-small);
+  --fcstore-badge--font-size-mobile: var(--fcstore-mobile-font-size-label-small);
+  --fcstore-badge--font-weight: var(--fcstore-typography-font-weight-bold);
+  --fcstore-badge--primary-color-fill: var(--fcstore-color-action-primary);
+  --fcstore-badge--primary-color-text: var(--fcstore-color-text-inverse);
+  --fcstore-badge--point-color-fill: var(--fcstore-color-element-point);
+  --fcstore-badge--point-color-text: var(--fcstore-color-text-on-point);
+  --fcstore-badge--gray-color-fill: var(--fcstore-color-surface-gray-subtler);
+  --fcstore-badge--gray-color-text: var(--fcstore-color-text-subtle);
+
+  --fcstore-badge--font-size: var(--fcstore-badge--font-size-mobile);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--fcstore-badge--height);
+  padding-inline: var(--fcstore-badge--padding-x);
+  border-radius: var(--fcstore-badge--radius);
+  font-size: var(--fcstore-badge--font-size);
+  font-weight: var(--fcstore-badge--font-weight);
+  line-height: var(--fcstore-typography-line-height-none);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .fcstore-badge {
+    --fcstore-badge--font-size: var(--fcstore-badge--font-size-pc);
+  }
+}
+
+.fcstore-badge[data-variant="primary"] {
+  background-color: var(--fcstore-badge--primary-color-fill);
+  color: var(--fcstore-badge--primary-color-text);
+}
+
+.fcstore-badge[data-variant="point"] {
+  background-color: var(--fcstore-badge--point-color-fill);
+  color: var(--fcstore-badge--point-color-text);
+}
+
+.fcstore-badge[data-variant="gray"] {
+  background-color: var(--fcstore-badge--gray-color-fill);
+  color: var(--fcstore-badge--gray-color-text);
+}
+
+/* --------------------------------------------------------------------------
+ * Layout & Typography Utilities (KRDS 레이아웃 예외 — Semantic 토큰 직접 소비)
+ * -------------------------------------------------------------------------- */
+
+.fcstore-container {
+  width: 100%;
+  max-width: var(--fcstore-size-contents-max-width);
+  margin-inline: auto;
+  padding-inline: var(--fcstore-padding-contents-x);
+}
+
+.fcstore-price {
+  color: var(--fcstore-color-text-price);
+  font-weight: var(--fcstore-typography-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}

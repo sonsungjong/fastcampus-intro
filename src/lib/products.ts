@@ -11,3 +11,10 @@ export async function getProducts(): Promise<Product[]> {
     orderBy: { id: "asc" },
   });
 }
+
+/** id에 해당하는 단일 상품을 조회한다. 존재하지 않으면 null을 반환한다. */
+export async function getProductById(id: string): Promise<Product | null> {
+  return prisma.product.findUnique({
+    where: { id },
+  });
+}

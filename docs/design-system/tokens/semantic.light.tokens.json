@@ -1,0 +1,271 @@
+{
+  "$description": "패캠 스토어(fcstore) Tier 2 시멘틱 토큰 — 기본(라이트) 모드. 모든 값은 Tier 1 primitive 토큰만 참조한다.",
+  "semantic": {
+    "color": {
+      "background": {
+        "white": {
+          "$value": "{primitive.color.gray.0}",
+          "$type": "color",
+          "$description": "기본 흰색 카드·콘텐츠 배경"
+        },
+        "gray-subtler": {
+          "$value": "{primitive.color.gray.5}",
+          "$type": "color",
+          "$description": "페이지 전체 기본 캔버스 배경 (#f5f5f6)"
+        },
+        "inverse": {
+          "$value": "{primitive.color.gray.98}",
+          "$type": "color",
+          "$description": "반전 다크 섹션·배너 배경 (#101010)"
+        },
+        "dim": {
+          "$value": "{primitive.color.alpha.black-50}",
+          "$type": "color",
+          "$description": "모달·드로어 뒤 딤드 오버레이"
+        }
+      },
+      "surface": {
+        "white": {
+          "$value": "{primitive.color.gray.0}",
+          "$type": "color",
+          "$description": "상품 카드·상세 패널 기본 서피스"
+        },
+        "white-subtle": {
+          "$value": "{primitive.color.gray.5}",
+          "$type": "color",
+          "$description": "상품 이미지 플레이스홀더·보조 패널 서피스"
+        },
+        "gray-subtler": {
+          "$value": "{primitive.color.gray.10}",
+          "$type": "color",
+          "$description": "중립 배지·태그·호버 보조 서피스"
+        },
+        "primary-subtler": {
+          "$value": "{primitive.color.primary.5}",
+          "$type": "color",
+          "$description": "브랜드 강조 배지·알림 틴트 서피스"
+        },
+        "danger-subtler": {
+          "$value": "{primitive.color.danger.5}",
+          "$type": "color"
+        },
+        "success-subtler": {
+          "$value": "{primitive.color.success.5}",
+          "$type": "color"
+        },
+        "warning-subtler": {
+          "$value": "{primitive.color.warning.5}",
+          "$type": "color"
+        },
+        "information-subtler": {
+          "$value": "{primitive.color.information.5}",
+          "$type": "color"
+        },
+        "promo-accent": {
+          "$value": "{primitive.color.gray.98}",
+          "$type": "color",
+          "$description": "패스트캠퍼스 freepack 스타일 다크 프로모션 서피스"
+        }
+      },
+      "text": {
+        "basic": {
+          "$value": "{primitive.color.gray.95}",
+          "$type": "color",
+          "$description": "기본 본문·상품명 텍스트 (#171b1f, 흰색 대비 17.31:1)"
+        },
+        "subtle": {
+          "$value": "{primitive.color.gray.60}",
+          "$type": "color",
+          "$description": "보조 설명·부가 정보 텍스트 (#5f6163, 흰색 대비 6.22:1)"
+        },
+        "bolder": {
+          "$value": "{primitive.color.gray.100}",
+          "$type": "color",
+          "$description": "페이지 대제목·최강 강조 텍스트"
+        },
+        "primary": {
+          "$value": "{primitive.color.primary.60}",
+          "$type": "color",
+          "$description": "브랜드 강조 텍스트·링크 (#c5213b, 흰색 대비 5.75:1 WCAG AA)"
+        },
+        "price": {
+          "$value": "{primitive.color.gray.95}",
+          "$type": "color",
+          "$description": "상품 가격 표시 텍스트"
+        },
+        "point": {
+          "$value": "{primitive.color.primary.60}",
+          "$type": "color",
+          "$description": "라이트 배경 위 고대비 포인트 텍스트"
+        },
+        "on-point": {
+          "$value": "{primitive.color.gray.95}",
+          "$type": "color",
+          "$description": "네온 볼트 포인트 배지 위 텍스트 (#171b1f, 대비 14.85:1)"
+        },
+        "disabled": {
+          "$value": "{primitive.color.gray.40}",
+          "$type": "color"
+        },
+        "inverse": {
+          "$value": "{primitive.color.gray.0}",
+          "$type": "color",
+          "$description": "어두운 배경·Primary 버튼 위 흰색 텍스트"
+        },
+        "danger": {
+          "$value": "{primitive.color.danger.70}",
+          "$type": "color"
+        },
+        "success": {
+          "$value": "{primitive.color.success.80}",
+          "$type": "color"
+        },
+        "warning": {
+          "$value": "{primitive.color.warning.80}",
+          "$type": "color"
+        },
+        "information": {
+          "$value": "{primitive.color.information.70}",
+          "$type": "color"
+        }
+      },
+      "border": {
+        "gray-light": {
+          "$value": "{primitive.color.gray.10}",
+          "$type": "color",
+          "$description": "카드 기본 테두리·헤더 하단 보더"
+        },
+        "gray": {
+          "$value": "{primitive.color.gray.20}",
+          "$type": "color",
+          "$description": "카드 호버·보조 버튼 테두리"
+        },
+        "gray-dark": {
+          "$value": "{primitive.color.gray.55}",
+          "$type": "color",
+          "$description": "입력창·아이콘 등 3:1 이상 시인성이 필요한 테두리"
+        },
+        "primary": {
+          "$value": "{primitive.color.primary.50}",
+          "$type": "color"
+        },
+        "focus": {
+          "$value": "{primitive.color.gray.80}",
+          "$type": "color",
+          "$description": "키보드 포커스 링 테두리"
+        },
+        "disabled": {
+          "$value": "{primitive.color.gray.20}",
+          "$type": "color"
+        },
+        "danger": {
+          "$value": "{primitive.color.danger.60}",
+          "$type": "color"
+        },
+        "transparency": {
+          "$value": "{primitive.color.alpha.black-0}",
+          "$type": "color"
+        }
+      },
+      "divider": {
+        "gray-light": {
+          "$value": "{primitive.color.gray.10}",
+          "$type": "color"
+        },
+        "gray": {
+          "$value": "{primitive.color.gray.20}",
+          "$type": "color"
+        }
+      },
+      "action": {
+        "primary": {
+          "$value": "{primitive.color.primary.55}",
+          "$type": "color",
+          "$description": "기본 CTA 버튼 채움색 (#d60039, 흰색 텍스트 대비 5.36:1 WCAG AA)"
+        },
+        "primary-brand": {
+          "$value": "{primitive.color.primary.50}",
+          "$type": "color",
+          "$description": "패스트캠퍼스 시그니처 레드 (#fc1c49, 대형 굵은 텍스트·아이콘 강조용)"
+        },
+        "primary-hover": {
+          "$value": "{primitive.color.primary.60}",
+          "$type": "color"
+        },
+        "primary-pressed": {
+          "$value": "{primitive.color.primary.70}",
+          "$type": "color"
+        },
+        "secondary": {
+          "$value": "{primitive.color.gray.0}",
+          "$type": "color"
+        },
+        "secondary-hover": {
+          "$value": "{primitive.color.gray.5}",
+          "$type": "color"
+        },
+        "secondary-pressed": {
+          "$value": "{primitive.color.gray.10}",
+          "$type": "color"
+        },
+        "tertiary-hover": {
+          "$value": "{primitive.color.gray.5}",
+          "$type": "color"
+        },
+        "disabled": {
+          "$value": "{primitive.color.gray.10}",
+          "$type": "color"
+        }
+      },
+      "element": {
+        "primary": {
+          "$value": "{primitive.color.primary.50}",
+          "$type": "color"
+        },
+        "primary-lighter": {
+          "$value": "{primitive.color.primary.10}",
+          "$type": "color"
+        },
+        "point": {
+          "$value": "{primitive.color.point.volt-50}",
+          "$type": "color",
+          "$description": "프리팩 스타일 네온 볼트 배지·프로모션 요소 (#d1ff06)"
+        },
+        "point-lighter": {
+          "$value": "{primitive.color.primary.5}",
+          "$type": "color"
+        },
+        "gray": {
+          "$value": "{primitive.color.gray.55}",
+          "$type": "color"
+        },
+        "gray-lighter": {
+          "$value": "{primitive.color.gray.10}",
+          "$type": "color"
+        },
+        "disabled": {
+          "$value": "{primitive.color.gray.30}",
+          "$type": "color"
+        }
+      },
+      "icon": {
+        "basic": { "$value": "{primitive.color.gray.95}", "$type": "color" },
+        "subtle": { "$value": "{primitive.color.gray.60}", "$type": "color" },
+        "primary": { "$value": "{primitive.color.primary.60}", "$type": "color" },
+        "inverse": { "$value": "{primitive.color.gray.0}", "$type": "color" },
+        "disabled": { "$value": "{primitive.color.gray.40}", "$type": "color" }
+      }
+    },
+    "border-width": {
+      "static-regular": { "$value": "{primitive.border-width.regular}", "$type": "dimension" },
+      "variable-regular": { "$value": "{primitive.border-width.regular}", "$type": "dimension" },
+      "variable-medium": { "$value": "{primitive.border-width.medium}", "$type": "dimension" },
+      "focus": { "$value": "{primitive.border-width.medium}", "$type": "dimension" }
+    },
+    "shadow": {
+      "card": { "$value": "{primitive.shadow.small}", "$type": "shadow" },
+      "card-hover": { "$value": "{primitive.shadow.large}", "$type": "shadow" },
+      "floating": { "$value": "{primitive.shadow.medium}", "$type": "shadow" }
+    }
+  }
+}

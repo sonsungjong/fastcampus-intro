@@ -1,0 +1,378 @@
+{
+  "$description": "패캠 스토어(fcstore) Tier 1 프리미티브 토큰 — KRDS 디자인 토큰 규칙과 패스트캠퍼스(FDS 및 event_online_freepack_2612) 시각 시스템을 기반으로 한 원자 값 정의. UI 코드에서 직접 사용하지 않는다.",
+  "primitive": {
+    "color": {
+      "primary": {
+        "$type": "color",
+        "5": {
+          "$value": "#ffeceb",
+          "$type": "color",
+          "$description": "패스트캠퍼스 브랜드 레드 최저 채도 틴트 (배경 강조용)"
+        },
+        "10": {
+          "$value": "#ffdad8",
+          "$type": "color",
+          "$description": "패스트캠퍼스 FDS primary-low 연한 레드 배경"
+        },
+        "20": {
+          "$value": "#ffb4b2",
+          "$type": "color"
+        },
+        "30": {
+          "$value": "#ff8d8d",
+          "$type": "color"
+        },
+        "40": {
+          "$value": "#ff616a",
+          "$type": "color",
+          "$description": "다크 모드 텍스트·아이콘용 고명도 브랜드 레드"
+        },
+        "50": {
+          "$value": "#fc1c49",
+          "$type": "color",
+          "$description": "패스트캠퍼스 시그니처 브랜드 레드 (--fds-semantic-primary-primary)"
+        },
+        "55": {
+          "$value": "#d60039",
+          "$type": "color",
+          "$description": "패스트캠퍼스 다크닝 레드 (--c-primary-darken-renewal, 흰색 텍스트와 WCAG AA 5.36:1 충족)"
+        },
+        "60": {
+          "$value": "#c5213b",
+          "$type": "color",
+          "$description": "라이트 모드 본문 텍스트·호버용 고대비 레드 (흰색 배경 대비 5.75:1)"
+        },
+        "70": {
+          "$value": "#91202d",
+          "$type": "color",
+          "$description": "눌림(pressed) 상태 및 연한 빨강 배경 위 텍스트용 진한 레드"
+        },
+        "80": {
+          "$value": "#601c20",
+          "$type": "color"
+        },
+        "90": {
+          "$value": "#331414",
+          "$type": "color",
+          "$description": "다크 모드 subtle 레드 서피스용 딥 레드"
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "10": {
+          "$value": "#fff1ec",
+          "$type": "color"
+        },
+        "30": {
+          "$value": "#ffb19b",
+          "$type": "color"
+        },
+        "50": {
+          "$value": "#ff7450",
+          "$type": "color",
+          "$description": "패스트캠퍼스 보조 코랄 컬러 (--c-secondary)"
+        },
+        "60": {
+          "$value": "#ff6037",
+          "$type": "color",
+          "$description": "패스트캠퍼스 보조 코랄 진한 톤 (--c-secondary-darken)"
+        },
+        "70": {
+          "$value": "#c43e1b",
+          "$type": "color"
+        }
+      },
+      "point": {
+        "$type": "color",
+        "volt-50": {
+          "$value": "#d1ff06",
+          "$type": "color",
+          "$description": "패스트캠퍼스 freepack 2612 프로모션 네온 볼트 포인트 컬러"
+        },
+        "volt-60": {
+          "$value": "#b8e300",
+          "$type": "color"
+        },
+        "yellow-50": {
+          "$value": "#f8f803",
+          "$type": "color",
+          "$description": "패스트캠퍼스 freepack 2612 하이퍼 옐로우 포인트"
+        },
+        "violet-50": {
+          "$value": "#a47aff",
+          "$type": "color",
+          "$description": "패스트캠퍼스 freepack 2612 라벤더 바이올렛 포인트"
+        },
+        "cyan-50": {
+          "$value": "#01c5ff",
+          "$type": "color",
+          "$description": "패스트캠퍼스 freepack 2612 일렉트릭 시안 포인트"
+        }
+      },
+      "gray": {
+        "$type": "color",
+        "0": {
+          "$value": "#ffffff",
+          "$type": "color",
+          "$description": "순수 화이트 (라이트 모드 기본 배경/서피스)"
+        },
+        "5": {
+          "$value": "#f5f5f6",
+          "$type": "color",
+          "$description": "FDS neutral-30 (연한 그레이 캔버스 배경)"
+        },
+        "10": {
+          "$value": "#e7e7e8",
+          "$type": "color",
+          "$description": "FDS neutral-50 (기본 구분선/보더)"
+        },
+        "20": {
+          "$value": "#cfd0d1",
+          "$type": "color",
+          "$description": "FDS neutral-100"
+        },
+        "30": {
+          "$value": "#b7b9ba",
+          "$type": "color",
+          "$description": "FDS neutral-200 (다크 모드 보조 텍스트)"
+        },
+        "40": {
+          "$value": "#a0a2a3",
+          "$type": "color",
+          "$description": "FDS neutral-300 (플레이스홀더/비활성 텍스트)"
+        },
+        "50": {
+          "$value": "#8a8c8d",
+          "$type": "color",
+          "$description": "FDS neutral-400 (다크 모드 고대비 보더)"
+        },
+        "55": {
+          "$value": "#747678",
+          "$type": "color",
+          "$description": "FDS neutral-500 (라이트 모드 진한 보더)"
+        },
+        "60": {
+          "$value": "#5f6163",
+          "$type": "color",
+          "$description": "FDS neutral-600 (라이트 모드 보조 텍스트, 흰색 대비 6.22:1)"
+        },
+        "70": {
+          "$value": "#4b4d4f",
+          "$type": "color",
+          "$description": "FDS neutral-700"
+        },
+        "80": {
+          "$value": "#37393b",
+          "$type": "color",
+          "$description": "FDS neutral-800 (라이트 모드 포커스 보더)"
+        },
+        "85": {
+          "$value": "#2e2e2e",
+          "$type": "color",
+          "$description": "freepack 2612 다크 서피스/보더"
+        },
+        "90": {
+          "$value": "#252729",
+          "$type": "color",
+          "$description": "FDS neutral-900"
+        },
+        "92": {
+          "$value": "#1f1f1f",
+          "$type": "color",
+          "$description": "freepack 2612 상승(raised) 다크 서피스"
+        },
+        "94": {
+          "$value": "#171717",
+          "$type": "color",
+          "$description": "freepack 2612 다크 카드 서피스"
+        },
+        "95": {
+          "$value": "#171b1f",
+          "$type": "color",
+          "$description": "FDS neutral-950 (라이트 모드 기본 텍스트, 흰색 대비 17.31:1)"
+        },
+        "98": {
+          "$value": "#101010",
+          "$type": "color",
+          "$description": "freepack 2612 다크 메인 캔버스 배경"
+        },
+        "100": {
+          "$value": "#000000",
+          "$type": "color",
+          "$description": "순수 블랙"
+        }
+      },
+      "information": {
+        "$type": "color",
+        "5": { "$value": "#ebf3ff", "$type": "color" },
+        "10": { "$value": "#c2d9ff", "$type": "color" },
+        "30": { "$value": "#7cacff", "$type": "color" },
+        "50": { "$value": "#3b83ff", "$type": "color" },
+        "60": { "$value": "#3677e8", "$type": "color" },
+        "70": { "$value": "#2a5db5", "$type": "color" },
+        "90": { "$value": "#19376b", "$type": "color" }
+      },
+      "success": {
+        "$type": "color",
+        "5": { "$value": "#e8f5e9", "$type": "color" },
+        "10": { "$value": "#c8e6c9", "$type": "color" },
+        "30": { "$value": "#81c784", "$type": "color" },
+        "50": { "$value": "#4caf50", "$type": "color" },
+        "60": { "$value": "#43a047", "$type": "color" },
+        "80": { "$value": "#2e7d32", "$type": "color" },
+        "90": { "$value": "#1b5e20", "$type": "color" }
+      },
+      "warning": {
+        "$type": "color",
+        "5": { "$value": "#fef4e7", "$type": "color" },
+        "10": { "$value": "#fddeb5", "$type": "color" },
+        "30": { "$value": "#fab75e", "$type": "color" },
+        "50": { "$value": "#f8930f", "$type": "color" },
+        "60": { "$value": "#e2860e", "$type": "color" },
+        "70": { "$value": "#b0680b", "$type": "color" },
+        "80": { "$value": "#885108", "$type": "color" },
+        "90": { "$value": "#683e06", "$type": "color" }
+      },
+      "danger": {
+        "$type": "color",
+        "5": { "$value": "#ffeceb", "$type": "color" },
+        "10": { "$value": "#ffdad8", "$type": "color" },
+        "30": { "$value": "#ff8d8d", "$type": "color" },
+        "50": { "$value": "#fc1c49", "$type": "color" },
+        "60": { "$value": "#c5213b", "$type": "color" },
+        "70": { "$value": "#91202d", "$type": "color" },
+        "90": { "$value": "#331414", "$type": "color" }
+      },
+      "alpha": {
+        "$type": "color",
+        "black-0": { "$value": "rgba(0, 0, 0, 0)", "$type": "color" },
+        "black-5": { "$value": "rgba(0, 0, 0, 0.05)", "$type": "color" },
+        "black-10": { "$value": "rgba(0, 0, 0, 0.10)", "$type": "color" },
+        "black-18": { "$value": "rgba(0, 0, 0, 0.18)", "$type": "color" },
+        "black-50": { "$value": "rgba(0, 0, 0, 0.50)", "$type": "color" },
+        "white-10": { "$value": "rgba(255, 255, 255, 0.10)", "$type": "color" },
+        "white-20": { "$value": "rgba(255, 255, 255, 0.20)", "$type": "color" }
+      }
+    },
+    "number": {
+      "$type": "dimension",
+      "0": { "$value": "0rem", "$type": "dimension" },
+      "0-5": { "$value": "0.125rem", "$type": "dimension", "$description": "2px" },
+      "1": { "$value": "0.25rem", "$type": "dimension", "$description": "4px 기본 단위" },
+      "1-5": { "$value": "0.375rem", "$type": "dimension", "$description": "6px" },
+      "2": { "$value": "0.5rem", "$type": "dimension", "$description": "8px" },
+      "3": { "$value": "0.75rem", "$type": "dimension", "$description": "12px" },
+      "4": { "$value": "1rem", "$type": "dimension", "$description": "16px" },
+      "5": { "$value": "1.25rem", "$type": "dimension", "$description": "20px" },
+      "6": { "$value": "1.5rem", "$type": "dimension", "$description": "24px" },
+      "7": { "$value": "1.75rem", "$type": "dimension", "$description": "28px" },
+      "8": { "$value": "2rem", "$type": "dimension", "$description": "32px" },
+      "10": { "$value": "2.5rem", "$type": "dimension", "$description": "40px" },
+      "11": { "$value": "2.75rem", "$type": "dimension", "$description": "44px" },
+      "12": { "$value": "3rem", "$type": "dimension", "$description": "48px" },
+      "13": { "$value": "3.25rem", "$type": "dimension", "$description": "52px" },
+      "14": { "$value": "3.5rem", "$type": "dimension", "$description": "56px" },
+      "16": { "$value": "4rem", "$type": "dimension", "$description": "64px" },
+      "20": { "$value": "5rem", "$type": "dimension", "$description": "80px" },
+      "24": { "$value": "6rem", "$type": "dimension", "$description": "96px" },
+      "max": { "$value": "9999px", "$type": "dimension", "$description": "완전 원형(pill) 반경" }
+    },
+    "typography": {
+      "font-family": {
+        "base": {
+          "$value": [
+            "Pretendard Variable",
+            "Pretendard",
+            "-apple-system",
+            "BlinkMacSystemFont",
+            "system-ui",
+            "Roboto",
+            "Helvetica Neue",
+            "Segoe UI",
+            "Apple SD Gothic Neo",
+            "Noto Sans KR",
+            "Malgun Gothic",
+            "sans-serif"
+          ],
+          "$type": "fontFamily",
+          "$description": "패스트캠퍼스 기본 산세리프 폰트 스택 (Pretendard Variable 우선)"
+        },
+        "mono": {
+          "$value": [
+            "ui-monospace",
+            "SFMono-Regular",
+            "Menlo",
+            "Monaco",
+            "Consolas",
+            "monospace"
+          ],
+          "$type": "fontFamily"
+        }
+      },
+      "font-weight": {
+        "regular": { "$value": 400, "$type": "fontWeight" },
+        "medium": { "$value": 500, "$type": "fontWeight" },
+        "semibold": { "$value": 600, "$type": "fontWeight" },
+        "bold": { "$value": 700, "$type": "fontWeight" }
+      },
+      "font-size": {
+        "12": { "$value": "0.75rem", "$type": "dimension", "$description": "12px" },
+        "14": { "$value": "0.875rem", "$type": "dimension", "$description": "14px" },
+        "15": { "$value": "0.9375rem", "$type": "dimension", "$description": "15px" },
+        "16": { "$value": "1rem", "$type": "dimension", "$description": "16px" },
+        "17": { "$value": "1.0625rem", "$type": "dimension", "$description": "17px" },
+        "18": { "$value": "1.125rem", "$type": "dimension", "$description": "18px" },
+        "20": { "$value": "1.25rem", "$type": "dimension", "$description": "20px" },
+        "24": { "$value": "1.5rem", "$type": "dimension", "$description": "24px" },
+        "28": { "$value": "1.75rem", "$type": "dimension", "$description": "28px" },
+        "32": { "$value": "2rem", "$type": "dimension", "$description": "32px" },
+        "40": { "$value": "2.5rem", "$type": "dimension", "$description": "40px" }
+      },
+      "line-height": {
+        "none": { "$value": 1, "$type": "number" },
+        "tight": { "$value": 1.3, "$type": "number" },
+        "base": { "$value": 1.5, "$type": "number" },
+        "relaxed": { "$value": 1.65, "$type": "number" }
+      },
+      "letter-spacing": {
+        "tight": { "$value": "-0.02em", "$type": "dimension" },
+        "none": { "$value": "0em", "$type": "dimension" },
+        "wide": { "$value": "0.02em", "$type": "dimension" }
+      }
+    },
+    "border-width": {
+      "none": { "$value": "0px", "$type": "dimension" },
+      "regular": { "$value": "1px", "$type": "dimension" },
+      "medium": { "$value": "2px", "$type": "dimension" },
+      "thick": { "$value": "3px", "$type": "dimension" }
+    },
+    "shadow": {
+      "none": { "$value": "none", "$type": "shadow" },
+      "small": { "$value": "0 1px 2px 0 rgba(0, 0, 0, 0.05)", "$type": "shadow" },
+      "medium": { "$value": "0 4px 12px 0 rgba(0, 0, 0, 0.10)", "$type": "shadow" },
+      "large": {
+        "$value": "0 8px 24px 0 rgba(0, 0, 0, 0.18)",
+        "$type": "shadow",
+        "$description": "패스트캠퍼스 freepack 2612 강조 카드/모달 엘리베이션"
+      },
+      "dark-medium": { "$value": "0 4px 16px 0 rgba(0, 0, 0, 0.50)", "$type": "shadow" }
+    },
+    "motion": {
+      "duration": {
+        "fast": { "$value": "150ms", "$type": "duration" },
+        "base": { "$value": "250ms", "$type": "duration" },
+        "slow": { "$value": "400ms", "$type": "duration" }
+      },
+      "easing": {
+        "standard": { "$value": [0.4, 0, 0.2, 1], "$type": "cubicBezier" }
+      }
+    },
+    "breakpoint": {
+      "mobile": { "$value": "360px", "$type": "dimension" },
+      "tablet": { "$value": "640px", "$type": "dimension", "$description": "Tailwind sm (상품 그리드 2열)" },
+      "desktop": { "$value": "1024px", "$type": "dimension", "$description": "Tailwind lg (상품 그리드 3열 및 반응형 PC 전환)" },
+      "container-max": { "$value": "1152px", "$type": "dimension", "$description": "PRD max-w-6xl 중앙 컨테이너 최대 너비" },
+      "wide": { "$value": "1280px", "$type": "dimension" }
+    }
+  }
+}
